@@ -1,0 +1,351 @@
+.dm-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.dm-entete-gauche {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dm-entete-icone,
+.dm-panel-icone,
+.dm-lettre-icone,
+.dm-modale-icone {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--primaire-doux);
+  color: var(--primaire);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.dm-titre { margin: 0; font-size: 1.25rem; }
+.dm-sous-titre { margin: 2px 0 0; font-size: 0.85rem; color: var(--texte-secondaire); }
+
+.dm-progression { min-width: 210px; }
+.dm-progression-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.dm-progression-barre {
+  height: 8px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+}
+.dm-progression-fill {
+  height: 100%;
+  background: var(--primaire);
+  transition: width 0.25s ease;
+}
+
+/* Stepper */
+.dm-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  gap: 8px;
+}
+
+.dm-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.dm-step.actif,
+.dm-step.termine {
+  opacity: 1;
+}
+
+.dm-step-cercle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--bordure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  background: var(--surface-alt);
+  color: var(--texte-secondaire);
+}
+
+.dm-step.actif .dm-step-cercle {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: #fff;
+}
+
+.dm-step.termine .dm-step-cercle {
+  border-color: var(--succes);
+  background: var(--succes-bg);
+  color: var(--succes);
+}
+
+.dm-step-txt { display: flex; flex-direction: column; font-size: 0.78rem; }
+.dm-step-txt span { color: var(--texte-secondaire); font-size: 0.7rem; }
+
+.dm-step-ligne {
+  flex: 1;
+  min-width: 20px;
+  height: 2px;
+  background: var(--bordure);
+}
+
+/* Panels */
+.dm-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.dm-panel.actif { display: block; }
+
+.dm-panel-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.dm-panel-entete h2 { margin: 0; font-size: 1.05rem; }
+.dm-panel-entete p { margin: 2px 0 0; font-size: 0.82rem; color: var(--texte-secondaire); }
+
+.dm-ligne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.dm-champ { margin-bottom: 14px; }
+.dm-champ label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.dm-champ input,
+.dm-champ select,
+.dm-champ textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.dm-requis { color: var(--erreur); }
+.dm-optionnel, .dm-compteur { font-weight: 400; color: var(--texte-secondaire); font-size: 0.78rem; }
+
+/* Documents */
+.dm-lettre-bloc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--primaire);
+  background: var(--primaire-doux);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.dm-lettre-texte { flex: 1; }
+.dm-lettre-texte p { margin: 4px 0 8px; font-size: 0.83rem; color: var(--texte-secondaire); }
+
+.dm-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.dm-doc-card {
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--surface-alt);
+}
+
+.dm-doc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+}
+
+.dm-doc-requis {
+  margin-left: auto;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--erreur-bg);
+  color: var(--erreur);
+}
+
+.dm-doc-optionnel {
+  margin-left: auto;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte-secondaire);
+  border: 1px solid var(--bordure);
+}
+
+.dm-doc-upload {
+  width: 100%;
+  border: 1px dashed var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
+  border-radius: 8px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.dm-doc-upload:hover { border-color: var(--primaire); color: var(--primaire); }
+.dm-doc-preview { margin-top: 8px; font-size: 0.78rem; color: var(--succes); font-weight: 600; word-break: break-all; }
+
+/* Récapitulatif & Actions */
+.dm-recap-bloc {
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--surface-alt);
+}
+.dm-recap-bloc h4 { margin: 0 0 8px; color: var(--primaire); font-size: 0.9rem; }
+.dm-recap-bloc p { margin: 3px 0; font-size: 0.84rem; }
+
+.dm-avertissement {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--alerte-bg);
+  color: var(--alerte-texte);
+  font-size: 0.84rem;
+}
+
+.dm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.dm-actions-centre { flex: 1; text-align: center; font-size: 0.8rem; color: var(--texte-secondaire); }
+
+/* Modale Générateur de lettres */
+.dm-modale {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dm-modale-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55); }
+.dm-modale-boite {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--bordure);
+  z-index: 1;
+}
+.dm-modale-entete, .dm-modale-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--bordure);
+}
+.dm-modale-pied { border-top: 1px solid var(--bordure); border-bottom: none; justify-content: flex-end; }
+.dm-modale-fermer { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--texte-secondaire); }
+.dm-modale-corps {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 14px;
+  padding: 16px;
+}
+@media (max-width: 720px) { .dm-modale-corps { grid-template-columns: 1fr; } }
+
+.dm-lettre-modeles { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.dm-modele-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--bordure);
+  background: var(--surface-alt);
+  color: var(--texte);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.dm-modele-btn.actif { border-color: var(--primaire); background: var(--primaire-doux); color: var(--primaire); font-weight: 600; }
+.dm-lettre-editeur-entete { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.dm-lettre-zone {
+  width: 100%;
+  min-height: 280px;
+  padding: 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font-family: "Crimson Text", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.dm-lettre-info { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--texte-secondaire); margin-top: 6px; }

@@ -1,0 +1,105 @@
+:root {
+  --primaire: #2563EB;
+  --primaire-rgb: 37, 99, 235;
+  --primaire-doux: rgba(37, 99, 235, 0.14);
+  --texte-sur-primaire: #FFFFFF;
+
+  --bouton-principal-bg: var(--primaire);
+  --bouton-principal-texte: var(--texte-sur-primaire);
+  --sidebar-bg: #1E293B;
+  --lien-couleur: var(--primaire);
+  --menu-actif-bg: var(--primaire);
+  --menu-actif-texte: var(--texte-sur-primaire);
+  --accent-couleur: var(--primaire);
+
+  --statut-accepte: #16A34A;
+  --statut-en-attente: #F59E0B;
+  --statut-refuse: #EF4444;
+  --statut-en-cours: #2563EB;
+  --statut-termine: #64748B;
+  --statut-en-evaluation: #7C3AED;
+  --statut-urgent: #F97316;
+  --statut-information: #06B6D4;
+
+  --carte-stagiaires: #2563EB;
+  --carte-demandes-attente: #F59E0B;
+  --carte-stages-actifs: #10B981;
+  --carte-demandes-refusees: #EF4444;
+  --carte-services: #7C3AED;
+  --carte-encadreurs: #0EA5E9;
+  --carte-presences: #14B8A6;
+  --carte-evaluations: #EC4899;
+}
+
+.barre-laterale {
+  background: var(--sidebar-bg);
+  color: #F1F5F9;
+}
+
+.barre-laterale .marque strong,
+.barre-laterale .infos-utilisateur {
+  color: #F1F5F9;
+}
+
+.barre-laterale .bouton-nav {
+  color: #F1F5F9;
+}
+
+.barre-laterale .bouton-nav i {
+  color: var(--accent-couleur);
+}
+
+.barre-laterale .bouton-nav:hover {
+  background: var(--primaire-doux);
+  color: #FFFFFF;
+}
+
+.barre-laterale .bouton-nav.actif {
+  background: var(--menu-actif-bg);
+  color: var(--menu-actif-texte);
+}
+
+.barre-laterale .bouton-nav.actif i {
+  color: var(--menu-actif-texte);
+}
+
+a {
+  color: var(--lien-couleur);
+}
+
+.bouton.primaire,
+.btn-primary,
+button[type="submit"].bouton.primaire {
+  background: var(--bouton-principal-bg);
+  color: var(--bouton-principal-texte);
+  border-color: var(--bouton-principal-bg);
+}
+
+.bouton.contour:hover {
+  border-color: var(--primaire);
+  color: var(--primaire);
+  background: var(--primaire-doux);
+}
+
+.pastille {
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primaire);
+  box-shadow: 0 0 0 3px var(--primaire-doux);
+}
+
+.selecteur-couleur-libre {
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}

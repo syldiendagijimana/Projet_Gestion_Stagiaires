@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma demande de stage — Gestion-Stagiaires</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="stylesheet" href="/styles/mise_en_page.css" />
+  <link rel="stylesheet" href="/styles/tableaux.css" />
+  <link rel="stylesheet" href="/styles/formulaires.css" />
+  <link rel="stylesheet" href="/styles/tableau_de_bord.css" />
+  <link rel="stylesheet" href="/styles/themes.css" />
+  <link rel="stylesheet" href="/styles/adaptatif.css" />
+  <link rel="stylesheet" href="/styles/demande.css" />
+
+  <link rel="stylesheet" href="/styles/theme_dynamique.css" />
+
+
+
+
+<style id="style-demandes-modifie">
+  html, body { min-height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  main, #contenu-principal, .contenu-principal { flex: 1 0 auto; }
+  footer, .pied-de-page, #pied-de-page { margin-top: auto; flex-shrink: 0; }
+
+  #contenu-principal,
+  #contenu-principal.contenu-principal,
+  #contenu-principal.dm-zone-principale {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 18px 24px 28px !important;
+    background: #f8fafc !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    overflow-x: hidden !important;
+    display: block !important;
+  }
+
+  #contenu-principal .dm-entete-page {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-bottom: 18px !important;
+  }
+  #contenu-principal .dm-entete-gauche {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+  #contenu-principal .dm-icone-entete {
+    width: 48px; height: 48px; border-radius: 13px;
+    background: #dbeafe; color: #2563eb;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700; flex-shrink: 0;
+  }
+  #contenu-principal .dm-titre-page {
+    margin: 0 !important; font-size: 24px !important; font-weight: 800 !important;
+    color: #0f172a !important; line-height: 1.2 !important;
+  }
+  #contenu-principal .dm-sous-titre-page {
+    margin: 3px 0 0 !important; font-size: 13px !important; color: #64748b !important;
+  }
+  #contenu-principal .dm-actions-entete {
+    display: flex !important; align-items: center !important; gap: 10px !important; flex-wrap: wrap !important;
+  }
+  #contenu-principal .dm-btn-csv,
+  #contenu-principal #btn-export-demandes {
+    background: #16a34a !important; color: #ffffff !important; border: none !important;
+    border-radius: 9px !important; padding: 9px 15px !important;
+    font-size: 13px !important; font-weight: 700 !important; cursor: pointer !important;
+  }
+  #contenu-principal .dm-btn-nouveau,
+  #contenu-principal #btn-afficher-wizard {
+    background: #2563eb !important; color: #ffffff !important; border: none !important;
+    border-radius: 9px !important; padding: 9px 16px !important;
+    font-size: 13px !important; font-weight: 700 !important; cursor: pointer !important;
+  }
+
+  #contenu-principal #bloc-stats-demandes {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 18px 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+  @media (max-width: 1080px) {
+    #contenu-principal #bloc-stats-demandes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 580px) {
+    #contenu-principal #bloc-stats-demandes { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  #contenu-principal .carte-stat-mq {
+    display: flex !important; flex-direction: row !important; align-items: center !important;
+    gap: 14px !important; padding: 15px 18px !important;
+    height: auto !important; min-height: 76px !important; max-height: none !important;
+    border-radius: 14px !important; border: 1px solid transparent !important;
+    box-sizing: border-box !important; min-width: 0 !important; width: 100% !important;
+  }
+  #contenu-principal .carte-stat-mq.mq-total { background: #e8f0fe !important; border-color: #c7dbfc !important; }
+  #contenu-principal .carte-stat-mq.mq-attente { background: #dcfce7 !important; border-color: #bbf7d0 !important; }
+  #contenu-principal .carte-stat-mq.mq-approuvees { background: #dcfce7 !important; border-color: #86efac !important; }
+  #contenu-principal .carte-stat-mq.mq-refusees { background: #fde8e8 !important; border-color: #fbd5d5 !important; }
+  #contenu-principal .mq-icone {
+    width: 42px; height: 42px; border-radius: 11px; color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; flex-shrink: 0;
+  }
+  #contenu-principal .mq-total .mq-icone { background: #2563eb; }
+  #contenu-principal .mq-attente .mq-icone { background: #16a34a; }
+  #contenu-principal .mq-approuvees .mq-icone { background: #16a34a; }
+  #contenu-principal .mq-refusees .mq-icone { background: #ef4444; }
+  #contenu-principal .mq-chiffre { font-size: 24px; font-weight: 800; line-height: 1.1; display: block; color: #0f172a; }
+  #contenu-principal .mq-libelle { font-size: 12.5px; font-weight: 600; display: block; margin-top: 3px; }
+  #contenu-principal .mq-total .mq-libelle { color: #2563eb; }
+  #contenu-principal .mq-attente .mq-libelle { color: #15803d; }
+  #contenu-principal .mq-approuvees .mq-libelle { color: #15803d; }
+  #contenu-principal .mq-refusees .mq-libelle { color: #dc2626; }
+
+  #contenu-principal #bloc-liste-demandes {
+    display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 14px !important;
+    padding: 16px !important; box-sizing: border-box !important; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  }
+  #contenu-principal .barre-filtres-mq {
+    display: grid; grid-template-columns: minmax(210px, 1.8fr) repeat(3, minmax(140px, 1fr)) auto;
+    gap: 10px; align-items: center; margin-bottom: 14px;
+  }
+  @media (max-width: 1120px) {
+    #contenu-principal .barre-filtres-mq { grid-template-columns: repeat(2, minmax(145px, 1fr)); }
+  }
+  #contenu-principal .barre-filtres-mq input,
+  #contenu-principal .barre-filtres-mq select {
+    width: 100%; height: 38px; padding: 0 12px; border-radius: 9px;
+    border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 13px; box-sizing: border-box;
+  }
+  #contenu-principal .btn-reset-mq {
+    height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #cbd5e1;
+    background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+  #contenu-principal #zone-tableau-demandes { width: 100%; overflow-x: auto; }
+  #contenu-principal .table-mq { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  #contenu-principal .table-mq thead th {
+    background: #dce8fb; color: #0f172a; font-weight: 700; text-align: left;
+    padding: 11px 10px; border-bottom: 1px solid #cbd5e1; white-space: nowrap;
+  }
+  #contenu-principal .table-mq tbody td {
+    padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; color: #1e293b;
+  }
+  #contenu-principal .table-mq tbody tr:hover { background: #f8fafc; }
+  #contenu-principal .badge-ref-mq {
+    display: inline-block; background: #2563eb; color: #ffffff; font-weight: 700;
+    font-size: 11px; padding: 4px 8px; border-radius: 6px; line-height: 1.25;
+  }
+  #contenu-principal .stagiaire-mq { display: flex; align-items: center; gap: 9px; }
+  #contenu-principal .avatar-mq {
+    width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+    border: 1px solid #cbd5e1; background: #eff6ff; color: #1d4ed8;
+    font-weight: 700; font-size: 12px; display: inline-flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  #contenu-principal .pill-mq {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  #contenu-principal .pill-mq.ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  #contenu-principal .pill-mq.warn { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  #contenu-principal .pill-mq.err { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  #contenu-principal .avis-mq {
+    display: inline-block; padding: 5px 9px; border-radius: 8px;
+    font-size: 11.5px; max-width: 155px; line-height: 1.3;
+  }
+  #contenu-principal .avis-mq.ok { background: #dcfce7; color: #14532d; }
+  #contenu-principal .avis-mq.neutre { color: #64748b; }
+  #contenu-principal .circuit-mq { display: flex; flex-direction: column; gap: 4px; min-width: 98px; }
+  #contenu-principal .btn-act-mq {
+    border: none; border-radius: 6px; padding: 4px 8px;
+    font-size: 11px; font-weight: 700; color: #ffffff; cursor: pointer; text-align: left; line-height: 1.25; white-space: nowrap;
+  }
+  #contenu-principal .pied-pagination-mq {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 12.5px; color: #475569;
+  }
+  #contenu-principal .pages-mq { display: flex; gap: 6px; align-items: center; }
+  #contenu-principal .pages-mq button {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-weight: 700; cursor: pointer;
+  }
+  #contenu-principal .pages-mq button.actif { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+</style>
+
+
+
+
+<style id="style-wizard-modale-overlay">
+  .barre-laterale,
+  aside.barre-laterale,
+  #app-shell .barre-laterale {
+    position: relative;
+    z-index: 1300 !important;
+  }
+  .barre-superieure,
+  header.barre-superieure,
+  #app-shell .barre-superieure {
+    position: relative;
+    z-index: 1250 !important;
+  }
+  #bloc-wizard-demande.dm-wizard-modale-ouverte {
+    position: fixed !important;
+    top: var(--hauteur-topbar, 64px) !important;
+    left: var(--largeur-sidebar, 250px) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 1100 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    background: rgba(15, 23, 42, 0.5) !important;
+    backdrop-filter: blur(2px);
+    overflow-y: auto !important;
+  }
+  @media (max-width: 900px) {
+    #bloc-wizard-demande.dm-wizard-modale-ouverte {
+      left: 0 !important;
+    }
+  }
+  #bloc-wizard-demande.dm-wizard-modale-ouverte .dm-wizard-fenetre {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    max-height: calc(100vh - 110px);
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #bloc-wizard-demande.dm-wizard-modale-ouverte .dm-wizard-corps-scroll {
+    padding: 18px 22px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+  #bloc-wizard-demande .dm-btn-fermer-modale {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #bloc-wizard-demande .dm-btn-fermer-modale:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+</style>
+
+
+<style id="style-sidebar-profil-seul">
+  .barre-laterale .marque,
+  aside.barre-laterale .marque,
+  #app-shell .barre-laterale .marque,
+  .barre-laterale .marque + hr,
+  .barre-laterale .entete-marque,
+  .barre-laterale .bloc-marque {
+    display: none !important;
+  }
+</style>
+
+  <link rel="stylesheet" href="/styles/fixe_navigation.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <aside class="barre-laterale">
+     
+      <nav id="menu-navigation" class="menu-navigation"></nav>
+      <div class="pied-sidebar">
+        <div id="infos-utilisateur" class="infos-utilisateur"></div>
+        <button type="button" id="bouton-deconnexion" class="bouton secondaire pleine-largeur" data-i18n="deconnexion">Déconnexion</button>
+      </div>
+    </aside>
+
+    <div class="zone-principale">
+      <header class="barre-superieure">
+        <div>
+          <h2 id="titre-page" data-i18n="demandes_stage">Demandes de stage</h2>
+          <p id="sous-titre-page" class="sous-titre"></p>
+        </div>
+        <div class="actions-header">
+          <input id="recherche-globale" type="search" class="champ-recherche" data-i18n-placeholder="rechercher" placeholder="Rechercher..." />
+          <button type="button" id="bouton-langue" class="bouton contour">FR</button>
+          <button type="button" id="bouton-couleur" class="bouton contour" title="Couleur suivante">🎨</button>
+          <button type="button" id="bouton-theme" class="bouton contour" aria-label="Mode">☾</button>
+          <button type="button" id="bouton-notifications" class="bouton contour">
+            <span data-i18n="notifications">Notifications</span> <span id="compteur-notifications" class="pastille">0</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="bandeau-alerte" class="alerte hidden"></div>
+
+      <main id="contenu-principal" class="contenu-principal dm-zone-principale">
+        <div class="dm-entete-page">
+          <div class="dm-entete-gauche">
+            <span class="dm-icone-entete" aria-hidden="true">📄</span>
+            <div>
+              <h1 id="titre-page-demandes" class="dm-titre-page">Liste des demandes de stage</h1>
+              <p id="sous-titre-page-demandes" class="dm-sous-titre-page">Consultez et gérez toutes les demandes de stage</p>
+            </div>
+          </div>
+          <div class="dm-actions-entete">
+            <button type="button" id="btn-export-demandes" class="dm-btn-csv">⬇ Export CSV</button>
+            <button type="button" id="btn-afficher-wizard" class="dm-btn-nouveau">+ Nouvelle demande (5 étapes)</button>
+          </div>
+        </div>
+
+        <div id="bloc-stats-demandes">
+          <div class="carte-stat-mq mq-total">
+            <span class="mq-icone">📄</span>
+            <div>
+              <strong id="stat-val-total" class="mq-chiffre">0</strong>
+              <span id="stat-lbl-total" class="mq-libelle">Total demandes</span>
+            </div>
+          </div>
+          <div class="carte-stat-mq mq-attente">
+            <span class="mq-icone">🕒</span>
+            <div>
+              <strong id="stat-val-soumises" class="mq-chiffre">0</strong>
+              <span id="stat-lbl-soumises" class="mq-libelle">En attente</span>
+            </div>
+          </div>
+          <div class="carte-stat-mq mq-approuvees">
+            <span class="mq-icone">✓</span>
+            <div>
+              <strong id="stat-val-validees" class="mq-chiffre">0</strong>
+              <span id="stat-lbl-validees" class="mq-libelle">Approuvées</span>
+            </div>
+          </div>
+          <div class="carte-stat-mq mq-refusees">
+            <span class="mq-icone">✕</span>
+            <div>
+              <strong id="stat-val-refusees" class="mq-chiffre">0</strong>
+              <span id="stat-lbl-refusees" class="mq-libelle">Refusées</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="bloc-liste-demandes" class="carte">
+          <div id="zone-tableau-demandes"></div>
+        </div>
+
+        <!-- Formulaire complet en 5 étapes -->
+        <div id="bloc-wizard-demande" style="display: none;">
+          <header class="dm-entete">
+            <div class="dm-entete-gauche">
+              <div class="dm-entete-icone"><i class="fas fa-file-signature"></i></div>
+              <div>
+                <h1 class="dm-titre">Ma demande de stage</h1>
+                <p class="dm-sous-titre">Complétez les 5 étapes pour soumettre votre candidature</p>
+              </div>
+            </div>
+            <div class="dm-entete-droite">
+              <div class="dm-progression">
+                <div class="dm-progression-top">
+                  <span>Progression</span>
+                  <strong id="dm-etape-label">Étape 1 sur 5</strong>
+                </div>
+                <div class="dm-progression-barre">
+                  <div class="dm-progression-fill" id="dm-progression-fill" style="width:20%"></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <nav class="dm-stepper" id="dm-stepper">
+            <div class="dm-step actif" data-step="1">
+              <div class="dm-step-cercle"><i class="fas fa-user"></i></div>
+              <div class="dm-step-txt"><span>Étape 1</span><strong>Informations</strong></div>
+            </div>
+            <div class="dm-step-ligne"></div>
+            <div class="dm-step" data-step="2">
+              <div class="dm-step-cercle"><i class="fas fa-graduation-cap"></i></div>
+              <div class="dm-step-txt"><span>Étape 2</span><strong>Formation</strong></div>
+            </div>
+            <div class="dm-step-ligne"></div>
+            <div class="dm-step" data-step="3">
+              <div class="dm-step-cercle"><i class="fas fa-briefcase"></i></div>
+              <div class="dm-step-txt"><span>Étape 3</span><strong>Stage</strong></div>
+            </div>
+            <div class="dm-step-ligne"></div>
+            <div class="dm-step" data-step="4">
+              <div class="dm-step-cercle"><i class="fas fa-folder-open"></i></div>
+              <div class="dm-step-txt"><span>Étape 4</span><strong>Documents</strong></div>
+            </div>
+            <div class="dm-step-ligne"></div>
+            <div class="dm-step" data-step="5">
+              <div class="dm-step-cercle"><i class="fas fa-check"></i></div>
+              <div class="dm-step-txt"><span>Étape 5</span><strong>Vérification</strong></div>
+            </div>
+          </nav>
+
+          <form id="form-demande" class="dm-form" novalidate>
+            <!-- ÉTAPE 1 -->
+            <section class="dm-panel actif" data-panel="1">
+              <header class="dm-panel-entete">
+                <div class="dm-panel-icone"><i class="fas fa-user"></i></div>
+                <div>
+                  <h2>Informations personnelles</h2>
+                  <p>Vos informations d'identité et de contact</p>
+                </div>
+              </header>
+              <div class="dm-panel-corps">
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="p-nom">Nom <span class="dm-requis">*</span></label>
+                    <input type="text" id="p-nom" autocomplete="family-name" placeholder="Ex: Ndayishimiye" required />
+                  </div>
+                  <div class="dm-champ">
+                    <label for="p-prenom">Prénom <span class="dm-requis">*</span></label>
+                    <input type="text" id="p-prenom" autocomplete="given-name" placeholder="Ex: Alice" required />
+                  </div>
+                </div>
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="p-sexe">Sexe <span class="dm-requis">*</span></label>
+                    <select id="p-sexe" required>
+                      <option value="">— Choisir —</option>
+                      <option value="M">Masculin</option>
+                      <option value="F">Féminin</option>
+                    </select>
+                  </div>
+                  <div class="dm-champ">
+                    <label for="p-date-naissance">Date de naissance</label>
+                    <input type="date" id="p-date-naissance" />
+                  </div>
+                </div>
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="p-telephone">Téléphone <span class="dm-requis">*</span></label>
+                    <input type="tel" id="p-telephone" autocomplete="tel" placeholder="+257 XX XX XX XX" required />
+                  </div>
+                  <div class="dm-champ">
+                    <label for="p-email">Email <span class="dm-requis">*</span></label>
+                    <input type="email" id="p-email" autocomplete="email" placeholder="vous@exemple.com" required />
+                  </div>
+                </div>
+                <div class="dm-champ">
+                  <label for="p-adresse">Adresse complète</label>
+                  <input type="text" id="p-adresse" autocomplete="street-address" placeholder="N°, rue, quartier, commune..." />
+                </div>
+                <div class="dm-champ">
+                  <label for="p-ville">Ville / Province</label>
+                  <input type="text" id="p-ville" autocomplete="address-level2" placeholder="Bujumbura Mairie" />
+                </div>
+              </div>
+            </section>
+
+            <!-- ÉTAPE 2 -->
+            <section class="dm-panel" data-panel="2">
+              <header class="dm-panel-entete">
+                <div class="dm-panel-icone"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                  <h2>Formation académique</h2>
+                  <p>Votre parcours universitaire actuel</p>
+                </div>
+              </header>
+              <div class="dm-panel-corps">
+                <div class="dm-champ">
+                  <label for="a-institution">Institution universitaire <span class="dm-requis">*</span></label>
+                  <input type="text" id="a-institution" placeholder="Université du Burundi" required />
+                </div>
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="a-faculte">Faculté <span class="dm-requis">*</span></label>
+                    <input type="text" id="a-faculte" placeholder="Faculté des Sciences" required />
+                  </div>
+                  <div class="dm-champ">
+                    <label for="a-departement">Département</label>
+                    <input type="text" id="a-departement" placeholder="Département Informatique" />
+                  </div>
+                </div>
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="a-filiere">Filière <span class="dm-requis">*</span></label>
+                    <input type="text" id="a-filiere" placeholder="Génie Logiciel" required />
+                  </div>
+                  <div class="dm-champ">
+                    <label for="a-niveau">Niveau d'études <span class="dm-requis">*</span></label>
+                    <select id="a-niveau" required>
+                      <option value="">— Choisir —</option>
+                      <option value="Licence 1">Licence 1</option>
+                      <option value="Licence 2">Licence 2</option>
+                      <option value="Licence 3">Licence 3</option>
+                      <option value="Master 1">Master 1</option>
+                      <option value="Master 2">Master 2</option>
+                      <option value="Doctorat">Doctorat</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="a-annee">Année académique <span class="dm-requis">*</span></label>
+                    <input type="text" id="a-annee" placeholder="2025-2026" required />
+                  </div>
+                  <div class="dm-champ">
+                    <label for="a-diplome">Diplôme préparé</label>
+                    <input type="text" id="a-diplome" placeholder="Licence en Informatique" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ÉTAPE 3 -->
+            <section class="dm-panel" data-panel="3">
+              <header class="dm-panel-entete">
+                <div class="dm-panel-icone"><i class="fas fa-briefcase"></i></div>
+                <div>
+                  <h2>Informations sur le stage</h2>
+                  <p>Ce que vous souhaitez accomplir</p>
+                </div>
+              </header>
+              <div class="dm-panel-corps">
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="s-type">Type de stage <span class="dm-requis">*</span></label>
+                    <select id="s-type" required>
+                      <option value="">— Choisir —</option>
+                      <option value="academique">Stage académique</option>
+                      <option value="professionnel">Stage professionnel</option>
+                    </select>
+                  </div>
+                  <div class="dm-champ">
+                    <label for="s-domaine">Domaine <span class="dm-requis">*</span></label>
+                    <input type="text" id="s-domaine" placeholder="Développement Web" required />
+                  </div>
+                </div>
+                <div class="dm-champ">
+                  <label for="s-service">Service souhaité <span class="dm-optionnel">(optionnel)</span></label>
+                  <select id="s-service">
+                    <option value="">— Choisir un service —</option>
+                  </select>
+                </div>
+                <div class="dm-ligne">
+                  <div class="dm-champ">
+                    <label for="s-date-debut">Date de début <span class="dm-requis">*</span></label>
+                    <input type="date" id="s-date-debut" required />
+                  </div>
+                  <div class="dm-champ">
+                    <label for="s-date-fin">Date de fin <span class="dm-requis">*</span></label>
+                    <input type="date" id="s-date-fin" required />
+                  </div>
+                </div>
+                <div class="dm-champ">
+                  <label for="s-objectifs">
+                    Objectifs du stage <span class="dm-requis">*</span>
+                    <span class="dm-compteur" data-pour="s-objectifs">0 / 500</span>
+                  </label>
+                  <textarea id="s-objectifs" rows="4" maxlength="500" placeholder="Décrivez les objectifs..." required></textarea>
+                </div>
+                <div class="dm-champ">
+                  <label for="s-motivation">
+                    Motivation <span class="dm-requis">*</span>
+                    <span class="dm-compteur" data-pour="s-motivation">0 / 800</span>
+                  </label>
+                  <textarea id="s-motivation" rows="5" maxlength="800" placeholder="Pourquoi ce stage ?" required></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- ÉTAPE 4 -->
+            <section class="dm-panel" data-panel="4">
+              <header class="dm-panel-entete">
+                <div class="dm-panel-icone"><i class="fas fa-folder-open"></i></div>
+                <div>
+                  <h2>Documents</h2>
+                  <p>Joignez les pièces justificatives</p>
+                </div>
+              </header>
+              <div class="dm-panel-corps">
+                <div class="dm-lettre-bloc">
+                  <div class="dm-lettre-icone"><i class="fas fa-envelope-open-text"></i></div>
+                  <div class="dm-lettre-texte">
+                    <strong>Générateur de lettres administratives</strong>
+                    <p>17 modèles disponibles : demande, relance, motivation, convention, attestations, rapports…</p>
+                    <div class="dm-lettre-actions">
+                      <button type="button" class="bouton primaire petit" id="btn-ouvrir-generateur">
+                        <i class="fas fa-magic"></i> Ouvrir le générateur
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dm-docs-grid">
+                  <article class="dm-doc-card" data-doc="cv">
+                    <header class="dm-doc-header">
+                      <i class="fas fa-file-alt"></i>
+                      <strong>CV</strong>
+                      <span class="dm-doc-requis">Obligatoire</span>
+                    </header>
+                    <div class="dm-doc-body">
+                      <input type="file" id="file-cv" accept=".pdf,.doc,.docx" hidden />
+                      <button type="button" class="dm-doc-upload" data-target="file-cv">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Choisir un fichier</span>
+                        <small>PDF, DOC, DOCX · max 5 Mo</small>
+                      </button>
+                      <div class="dm-doc-preview" id="preview-cv"></div>
+                    </div>
+                  </article>
+
+                  <article class="dm-doc-card" data-doc="lettre">
+                    <header class="dm-doc-header">
+                      <i class="fas fa-file-signature"></i>
+                      <strong>Lettre de demande</strong>
+                      <span class="dm-doc-requis">Obligatoire</span>
+                    </header>
+                    <div class="dm-doc-body">
+                      <input type="file" id="file-lettre" accept=".pdf,.doc,.docx,.txt" hidden />
+                      <button type="button" class="dm-doc-upload" data-target="file-lettre">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Choisir un fichier</span>
+                        <small>PDF, DOC, DOCX · max 5 Mo</small>
+                      </button>
+                      <div class="dm-doc-preview" id="preview-lettre"></div>
+                    </div>
+                  </article>
+
+                  <article class="dm-doc-card" data-doc="attestation">
+                    <header class="dm-doc-header">
+                      <i class="fas fa-certificate"></i>
+                      <strong>Attestation de fréquentation</strong>
+                      <span class="dm-doc-requis">Obligatoire</span>
+                    </header>
+                    <div class="dm-doc-body">
+                      <input type="file" id="file-attestation" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden />
+                      <button type="button" class="dm-doc-upload" data-target="file-attestation">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Choisir un fichier</span>
+                        <small>PDF, DOC, JPG, PNG · max 5 Mo</small>
+                      </button>
+                      <div class="dm-doc-preview" id="preview-attestation"></div>
+                    </div>
+                  </article>
+
+                  <article class="dm-doc-card" data-doc="carte">
+                    <header class="dm-doc-header">
+                      <i class="fas fa-id-card"></i>
+                      <strong>Carte d'étudiant</strong>
+                      <span class="dm-doc-optionnel">Optionnel</span>
+                    </header>
+                    <div class="dm-doc-body">
+                      <input type="file" id="file-carte" accept=".pdf,.jpg,.jpeg,.png" hidden />
+                      <button type="button" class="dm-doc-upload" data-target="file-carte">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Choisir un fichier</span>
+                        <small>PDF, JPG, PNG · max 5 Mo</small>
+                      </button>
+                      <div class="dm-doc-preview" id="preview-carte"></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <!-- ÉTAPE 5 -->
+            <section class="dm-panel" data-panel="5">
+              <header class="dm-panel-entete">
+                <div class="dm-panel-icone"><i class="fas fa-check-circle"></i></div>
+                <div>
+                  <h2>Vérification et soumission</h2>
+                  <p>Vérifiez avant de soumettre</p>
+                </div>
+              </header>
+              <div class="dm-panel-corps">
+                <div class="dm-recap" id="dm-recap"></div>
+                <div class="dm-avertissement">
+                  <i class="fas fa-info-circle"></i>
+                  <div>
+                    <strong>Avant de soumettre</strong>
+                    <p>Une fois soumise, votre demande ne pourra plus être modifiée. Elle sera examinée par le responsable des stages puis approuvée par le directeur.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </form>
+
+          <div class="dm-actions">
+            <button type="button" class="bouton contour" id="btn-precedent" disabled>
+              <i class="fas fa-arrow-left"></i> <span>Précédent</span>
+            </button>
+            <div class="dm-actions-centre">
+              <span class="dm-sauvegarde" id="dm-sauvegarde"></span>
+            </div>
+            <button type="button" class="bouton secondaire" id="btn-brouillon">
+              <i class="fas fa-save"></i> <span>Brouillon</span>
+            </button>
+            <button type="button" class="bouton primaire" id="btn-suivant">
+              <span>Suivant</span> <i class="fas fa-arrow-right"></i>
+            </button>
+            <button type="button" class="bouton primaire" id="btn-soumettre" style="display:none">
+              <i class="fas fa-paper-plane"></i> <span>Soumettre</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MODALE GÉNÉRATEUR -->
+        <div class="dm-modale" id="modale-generateur" style="display:none">
+          <div class="dm-modale-overlay" data-close></div>
+          <div class="dm-modale-boite">
+            <header class="dm-modale-entete">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="dm-modale-icone"><i class="fas fa-envelope-open-text"></i></div>
+                <div>
+                  <h2 style="margin:0;font-size:1rem;">Générateur de lettres</h2>
+                  <p style="margin:0;font-size:0.8rem;color:var(--texte-secondaire);">Choisissez un modèle, éditez, exportez</p>
+                </div>
+              </div>
+              <button type="button" class="dm-modale-fermer" data-close><i class="fas fa-times"></i></button>
+            </header>
+            <div class="dm-modale-corps">
+              <div class="dm-lettre-modeles" id="lettre-modeles"></div>
+              <div class="dm-lettre-editeur">
+                <div class="dm-lettre-editeur-entete">
+                  <div>
+                    <i class="fas fa-pen-fancy"></i>
+                    <strong id="lettre-titre-actif">Sélectionnez un modèle</strong>
+                  </div>
+                  <div class="groupe-actions">
+                    <button type="button" class="bouton contour petit" id="btn-lettre-reset">Réinitialiser</button>
+                    <button type="button" class="bouton primaire petit" id="btn-lettre-pdf">PDF</button>
+                    <button type="button" class="bouton contour petit" id="btn-lettre-word">Word</button>
+                    <button type="button" class="bouton contour petit" id="btn-lettre-txt">TXT</button>
+                  </div>
+                </div>
+                <textarea class="dm-lettre-zone" id="lettre-zone"
+                  placeholder="Sélectionnez un modèle pour commencer..." spellcheck="false"></textarea>
+                <div class="dm-lettre-info">
+                  <span id="lettre-nb-mots">0 mots</span>
+                  <span id="lettre-nb-caracteres">0 caractères</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modale-backdrop" class="modale-backdrop hidden">
+    <div class="modale">
+      <div class="modale-entete">
+        <h3 id="modale-titre">Formulaire</h3>
+        <button type="button" id="modale-fermer" class="bouton-icone" aria-label="Fermer">&times;</button>
+      </div>
+      <div id="modale-corps" class="modale-corps"></div>
+    </div>
+  </div>
+
+  <script src="/javascript/utilitaires/formatage.js"></script>
+  <script src="/javascript/utilitaires/validation.js"></script>
+  <script src="/javascript/utilitaires/generateurs_documents.js"></script>
+  <script src="/javascript/utilitaires/exportation.js"></script>
+  <script src="/javascript/noyau/themes.js"></script>
+  <script src="/javascript/noyau/trads.js"></script>
+  <script src="/javascript/noyau/api.js"></script>
+  <script src="/javascript/noyau/authentification.js"></script>
+  <script src="/javascript/noyau/permissions.js"></script>
+  <script src="/javascript/noyau/notifications.js"></script>
+  <script src="/javascript/composants/alertes.js"></script>
+  <script src="/javascript/composants/fenetre_modale.js"></script>
+  <script src="/javascript/composants/formulaires.js"></script>
+  <script src="/javascript/composants/tableau.js"></script>
+  <script src="/javascript/composants/barre_laterale.js"></script>
+  <script src="/javascript/composants/barre_superieure.js"></script>
+  <script src="/javascript/pages/demandes_stage.js"></script>
+  <script src="/javascript/noyau/page_hote.js"></script>
+  <script src="/javascript/pages/demandes_stage_demarrage.js"></script>
+</body>
+</html>

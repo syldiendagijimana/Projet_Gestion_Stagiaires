@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenue - Gestion des Mouvements Des Stagiaires Au Sein d'une Institution.</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="stylesheet" href="/styles/mise_en_page.css" />
+  <link rel="stylesheet" href="/styles/tableaux.css" />
+  <link rel="stylesheet" href="/styles/formulaires.css" />
+  <link rel="stylesheet" href="/styles/tableau_de_bord.css" />
+  <link rel="stylesheet" href="/styles/themes.css" />
+  <link rel="stylesheet" href="/styles/adaptatif.css" />
+  <link rel="stylesheet" href="/styles/theme_dynamique.css" />
+  <style>
+    :root {
+      --accent-stagiaire: #2563eb;
+      --accent-secondaire: #0d9488;
+      --fond-page-stagiaire: #f4f7fb;
+      --surface-stagiaire: #ffffff;
+      --surface-douce-stagiaire: #f8fafc;
+      --texte-stagiaire: #0f172a;
+      --texte-mute-stagiaire: #475569;
+      --bordure-stagiaire: #e2e8f0;
+      --ombre-stagiaire: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    html.mode-sombre,
+    body.mode-sombre,
+    html[data-theme="sombre"],
+    body[data-theme="sombre"] {
+      --fond-page-stagiaire: #090f1d;
+      --surface-stagiaire: #111827;
+      --surface-douce-stagiaire: #172033;
+      --texte-stagiaire: #f8fafc;
+      --texte-mute-stagiaire: #94a3b8;
+      --bordure-stagiaire: #263248;
+      --ombre-stagiaire: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    body.page-bienvenue-stagiaire {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--fond-page-stagiaire) !important;
+      background-image:
+        radial-gradient(
+          circle at top right,
+          color-mix(in srgb, var(--accent-stagiaire) 18%, transparent),
+          transparent 44%
+        ),
+        radial-gradient(
+          circle at bottom left,
+          color-mix(in srgb, var(--accent-secondaire) 14%, transparent),
+          transparent 42%
+        );
+      color: var(--texte-stagiaire) !important;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar-bienvenue {
+      position: sticky;
+      top: 0;
+      z-index: 10050 !important;
+      pointer-events: auto !important;
+      backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--surface-stagiaire) 92%, transparent) !important;
+      border-bottom: 1px solid var(--bordure-stagiaire) !important;
+      padding: 12px 24px !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .marque-bienvenue {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pastille-accent {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent-stagiaire) !important;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-stagiaire) 24%, transparent);
+    }
+
+    .actions-header {
+      position: relative;
+      z-index: 10051 !important;
+      pointer-events: auto !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .groupe-outil {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      pointer-events: auto !important;
+    }
+
+    .bouton-outil {
+      pointer-events: auto !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--bordure-stagiaire);
+      background-color: var(--surface-douce-stagiaire);
+      color: var(--texte-stagiaire);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .bouton-outil:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-stagiaire);
+    }
+
+    .menu-flottant-outil {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 10060 !important;
+      pointer-events: auto !important;
+      min-width: 152px;
+      padding: 6px;
+      border-radius: 12px;
+      background-color: var(--surface-stagiaire);
+      border: 1px solid var(--bordure-stagiaire);
+      box-shadow: var(--ombre-stagiaire);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .groupe-outil:hover .menu-flottant-outil,
+    .groupe-outil.ouvert .menu-flottant-outil {
+      display: flex;
+    }
+
+    .option-langue {
+      pointer-events: auto !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--texte-stagiaire);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .option-langue:hover,
+    .option-langue.active {
+      background-color: color-mix(in srgb, var(--accent-stagiaire) 14%, transparent);
+      border-color: var(--accent-stagiaire);
+      color: var(--accent-stagiaire);
+    }
+
+    .palette-flottante {
+      min-width: 210px;
+      padding: 8px;
+    }
+
+    .palette-grille {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pastille-choix-couleur {
+      pointer-events: auto !important;
+      width: 100%;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .pastille-choix-couleur:hover {
+      transform: scale(1.05);
+    }
+
+    .pastille-choix-couleur.active {
+      border-color: var(--texte-stagiaire);
+      box-shadow: 0 0 0 2px var(--surface-stagiaire), 0 0 0 4px var(--texte-stagiaire);
+    }
+
+    .bouton-primaire-stagiaire {
+      background-color: var(--accent-stagiaire) !important;
+      border: 1px solid var(--accent-stagiaire) !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 16px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bouton-contour-stagiaire {
+      background-color: var(--surface-douce-stagiaire) !important;
+      border: 1px solid var(--bordure-stagiaire) !important;
+      color: var(--texte-stagiaire) !important;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 16px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bouton-contour-stagiaire:hover {
+      border-color: var(--accent-stagiaire) !important;
+    }
+
+    .accueil-coque {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .accueil-hero {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      padding: 30px;
+      border-radius: 20px;
+      background-color: var(--surface-stagiaire) !important;
+      border: 1px solid var(--bordure-stagiaire);
+      box-shadow: var(--ombre-stagiaire);
+    }
+
+    @media (max-width: 900px) {
+      .accueil-hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .accueil-sur-titre {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background-color: color-mix(in srgb, var(--accent-stagiaire) 14%, transparent);
+      color: var(--accent-stagiaire);
+      margin-bottom: 14px;
+    }
+
+    .accueil-titre {
+      margin: 0 0 12px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      line-height: 1.22;
+      font-weight: 800;
+      color: var(--texte-stagiaire);
+    }
+
+    .accueil-texte {
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--texte-mute-stagiaire);
+    }
+
+    .accueil-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .accueil-apercu-circuit {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 16px;
+      background-color: var(--surface-douce-stagiaire) !important;
+      border: 1px solid var(--bordure-stagiaire);
+    }
+
+    .titre-circuit {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--texte-stagiaire);
+    }
+
+    .accueil-etape {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--surface-stagiaire) !important;
+      border: 1px solid var(--bordure-stagiaire);
+      border-left: 4px solid var(--accent-stagiaire);
+    }
+
+    .accueil-etape-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--accent-stagiaire) !important;
+      color: #ffffff !important;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .accueil-etape-titre {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--texte-stagiaire);
+      margin-bottom: 2px;
+    }
+
+    .accueil-etape-desc {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--texte-mute-stagiaire);
+    }
+
+    .grille-modules-stagiaire {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .carte-module-stagiaire {
+      padding: 20px;
+      border-radius: 16px;
+      background-color: var(--surface-stagiaire) !important;
+      border: 1px solid var(--bordure-stagiaire);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .carte-module-stagiaire:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-stagiaire);
+    }
+
+    .carte-module-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-stagiaire);
+    }
+
+    .carte-module-titre {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--texte-stagiaire);
+    }
+
+    .carte-module-texte {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--texte-mute-stagiaire);
+    }
+
+    .accueil-pied {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background-color: var(--surface-stagiaire) !important;
+      border: 1px solid var(--bordure-stagiaire);
+      font-size: 0.84rem;
+      color: var(--texte-mute-stagiaire);
+    }
+  </style>
+  <link rel="stylesheet" href="styles/fixe_navigation.css" />
+
+<style id="style-topbar-bienvenue-range">
+/* __STYLE_TOPBAR_BIENVENUE_RANGE__ */
+.topbar-bienvenue {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10050 !important;
+  min-height: 62px !important;
+  padding: 10px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  flex-wrap: nowrap !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.marque-bienvenue {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  flex-wrap: nowrap !important;
+}
+
+.marque-bienvenue > span:not(.pastille-accent),
+.marque-bienvenue strong,
+.marque-bienvenue a {
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.pastille-accent {
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  border-radius: 999px !important;
+  flex-shrink: 0 !important;
+}
+
+.actions-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+}
+
+.actions-header > *,
+.actions-header button,
+.actions-header a.bouton,
+.actions-header a.btn {
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+@media (max-width: 1024px) {
+  .topbar-bienvenue {
+    flex-wrap: wrap !important;
+    padding: 10px 16px !important;
+    gap: 10px !important;
+  }
+  .marque-bienvenue {
+    flex: 1 1 100% !important;
+  }
+  .marque-bienvenue > span:not(.pastille-accent),
+  .marque-bienvenue strong,
+  .marque-bienvenue a {
+    white-space: normal !important;
+  }
+  .actions-header {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+}
+</style>
+
+
+<style id="style-outils-topbar-clairs">
+/* __STYLE_OUTILS_TOPBAR_CLAIRS__ */
+.topbar-bienvenue .bouton-outil {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.topbar-bienvenue .bouton-outil span[aria-hidden="true"] {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+}
+</style>
+
+
+<style id="style-forcer-boutons-topbar">
+/* __FORCER_BOUTONS_TOPBAR_VISIBLES__ */
+.topbar-bienvenue .actions-header,
+.topbar-bienvenue .actions-header .groupe-outil {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.topbar-bienvenue .bouton-outil,
+.topbar-bienvenue #bouton-recherche,
+.topbar-bienvenue #bouton-langue,
+.topbar-bienvenue #bouton-couleur,
+.topbar-bienvenue #bouton-theme {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #94a3b8 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+.topbar-bienvenue .bouton-outil span {
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #0f172a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+</style>
+
+
+<style id="style-barre-superieure-index-propre">
+/* __BARRE_SUPERIEURE_INDEX_PROPRE__ */
+.topbar-bienvenue {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10050 !important;
+  min-height: 60px !important;
+  padding: 10px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  flex-wrap: nowrap !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.topbar-bienvenue .marque-bienvenue {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  flex-wrap: nowrap !important;
+}
+
+.topbar-bienvenue .marque-bienvenue strong,
+.topbar-bienvenue .marque-bienvenue .badge-app {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.topbar-bienvenue .actions-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+}
+
+.topbar-bienvenue .actions-header .groupe-outil {
+  display: inline-flex !important;
+  align-items: center !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+}
+
+.topbar-bienvenue .bouton-outil,
+.topbar-bienvenue #bouton-recherche,
+.topbar-bienvenue #bouton-langue,
+.topbar-bienvenue #bouton-couleur,
+.topbar-bienvenue #bouton-theme {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.topbar-bienvenue .actions-header > a {
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 1120px) {
+  .topbar-bienvenue {
+    flex-wrap: wrap !important;
+    padding: 10px 16px !important;
+    gap: 10px !important;
+  }
+  .topbar-bienvenue .marque-bienvenue {
+    flex: 1 1 100% !important;
+    flex-wrap: wrap !important;
+  }
+  .topbar-bienvenue .actions-header {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+}
+</style>
+
+
+<style id="style-supprimer-notif-topbar-index">
+/* __SUPPRIMER_NOTIF_TOPBAR_INDEX__ */
+.topbar-bienvenue [id*="notif" i],
+.topbar-bienvenue [class*="notif" i],
+.topbar-bienvenue [aria-label*="notif" i],
+.topbar-bienvenue [title*="notif" i],
+.topbar-bienvenue .badge-notif,
+.topbar-bienvenue .compteur-notif,
+.topbar-bienvenue .pastille-notif {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+
+
+<style id="style-bouton-recherche-blanc-langue">
+/* __BOUTON_RECHERCHE_BLANC_LANGUE__ */
+.badge-app,
+[data-i18n="bienvenue_badge_stagiaire"] {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#bouton-recherche,
+.bouton-outil-blanc {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #231f23 !important;
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+#bouton-recherche span {
+  color: #0f172a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+</style>
+
+
+<style id="style-seulement-inscription-connexion-topbar-index">
+/* __SEULEMENT_INSCRIPTION_CONNEXION_TOPBAR_INDEX__ */
+.topbar-bienvenue .actions-header .groupe-outil,
+.topbar-bienvenue .actions-header #bouton-recherche,
+.topbar-bienvenue .actions-header #bouton-langue,
+.topbar-bienvenue .actions-header #bouton-couleur,
+.topbar-bienvenue .actions-header #bouton-theme,
+.topbar-bienvenue .menu-flottant-outil {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.topbar-bienvenue .actions-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+
+.topbar-bienvenue .actions-header > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+</style>
+
+
+<style id="style-supprimer-titre-icone-gestion-stagiaires">
+/* __SUPPRIMER_TITRE_ICONE_GESTION_STAGIAIRES_TOPBAR__ */
+.topbar-bienvenue .marque-bienvenue .pastille-accent,
+.topbar-bienvenue .marque-bienvenue [data-i18n="app_titre"],
+.topbar-bienvenue .marque-bienvenue strong {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+</style>
+
+</head>
+<body class="page-bienvenue-stagiaire">
+  <header class="barre-superieure topbar-bienvenue">
+    <div class="marque-bienvenue">
+      <span class="badge-app" data-i18n="bienvenue_badge_stagiaire">Espace Bienvenue Stagiaires</span>
+    </div>
+    <div class="actions-header">
+      
+            </div>
+
+      <a href="/pages/inscription.html" class="bouton-contour-stagiaire" data-i18n="inscription">Inscription stagiaire</a>
+      <a href="/pages/login.html" class="bouton-primaire-stagiaire" data-i18n="se_connecter">Se connecter</a>
+    </div>
+  </header>
+
+  <main class="accueil-coque" id="contenu-accueil">
+    <section class="accueil-hero">
+      <div>
+        <div class="accueil-sur-titre">
+          <span data-i18n="bienvenue_pill">Bienvenue aux Stagiaires</span>
+          <span>•</span>
+          <span>2026</span>
+        </div>
+        <h1 class="accueil-titre" data-i18n="bienvenue_titre_stagiaire">
+          Bienvenue sur la page d'accueil De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.
+        </h1>
+        <p class="accueil-texte" data-i18n="bienvenue_desc_stagiaire">
+          Préparez votre candidature, suivez l'avancement de votre demande de stage, consultez votre affectation
+          et vos mouvements entre services, déposez vos rapports d'activité et suivez vos présences et évaluations.
+        </p>
+        <div class="accueil-actions">
+          <a href="/pages/login.html" class="bouton-primaire-stagiaire" data-i18n="se_connecter">Se connecter</a>
+          <a href="/pages/inscription.html" class="bouton-contour-stagiaire" data-i18n="inscription">Inscription stagiaire</a>
+        </div>
+      </div>
+
+      <div class="accueil-apercu-circuit" id="parcours-stagiaire">
+        <div class="titre-circuit" data-i18n="parcours_stagiaire_titre">Votre parcours de stage en 3 étapes</div>
+
+        <div class="accueil-etape">
+          <span class="accueil-etape-num">1</span>
+          <div>
+            <div class="accueil-etape-titre" data-i18n="etape1_titre">Candidature &amp; Dossier</div>
+            <div class="accueil-etape-desc" data-i18n="etape1_desc">Créez votre compte, soumettez votre dossier et suivez sa validation.</div>
+          </div>
+        </div>
+
+        <div class="accueil-etape">
+          <span class="accueil-etape-num">2</span>
+          <div>
+            <div class="accueil-etape-titre" data-i18n="etape2_titre">Affectation &amp; Mouvements</div>
+            <div class="accueil-etape-desc" data-i18n="etape2_desc">Découvrez votre service d'accueil, votre encadreur et vos mouvements.</div>
+          </div>
+        </div>
+
+        <div class="accueil-etape">
+          <span class="accueil-etape-num">3</span>
+          <div>
+            <div class="accueil-etape-titre" data-i18n="etape3_titre">Activités, Présences &amp; Évaluation</div>
+            <div class="accueil-etape-desc" data-i18n="etape3_desc">Partagez vos tâches et rapports, marquez vos présences et consultez votre bilan.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+<section id="section-inscription-stagiaire" class="modale-inscription-overlay" role="dialog" aria-modal="true" aria-labelledby="titre-inscription-stagiaire" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 42, 0.24); backdrop-filter: blur(1px); padding: 20px; overflow-y: auto; align-items: center; justify-content: center;">
+  <div id="carte-modale-inscription" class="carte-module-stagiaire" style="width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto; margin: auto; padding: 24px; border-radius: 14px; position: relative;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+      <div>
+        <div class="carte-module-label">Candidature &amp; Compte</div>
+        <h2 id="titre-inscription-stagiaire" class="carte-module-titre" style="margin: 4px 0 0;" data-i18n="inscription">Inscription stagiaire</h2>
+      </div>
+      <button type="button" id="btn-fermer-inscription-stagiaire" class="bouton-secondaire-stagiaire" aria-label="Fermer la fenêtre d'inscription" style="padding: 8px 14px; cursor: pointer;">✕ Fermer</button>
+    </div>
+
+    <div id="insc-feedback-msg" role="alert" style="display: none; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.95rem;"></div>
+
+    <form id="form-inscription-stagiaire" novalidate>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+        <div>
+          <label for="insc-nom">Nom</label>
+          <input type="text" id="insc-nom" name="nom" required placeholder="Ex. Ndayishimiye" 
+          style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-prenom">Prénom</label>
+          <input type="text" id="insc-prenom" name="prenom" required placeholder="Ex. Jean" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-email">Adresse e-mail</label>
+          <input type="email" id="insc-email" name="email" required placeholder="stagiaire@exemple.bi" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-telephone">Téléphone</label>
+          <input type="tel" id="insc-telephone" name="telephone" placeholder="+257 79 00 00 00" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-mot-de-passe">Mot de passe</label>
+          <input type="password" id="insc-mot-de-passe" name="mot_de_passe" required minlength="8" placeholder="Minimum 8 caractères" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+          <label for="insc-toggle-mdp" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.85rem; cursor: pointer; user-select: none;">
+            <input type="checkbox" id="insc-toggle-mdp" />
+            <span>Afficher le mot de passe</span>
+          </label>
+        </div>
+        <div>
+          <label for="insc-institution-origine">Institution d'origine</label>
+          <input type="text" id="insc-institution-origine" name="institution_origine" required placeholder="Ex. Université du Lac Tanganyika" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-faculte">Faculté</label>
+          <input type="text" id="insc-faculte" name="faculte" placeholder="Ex. Faculté des Sciences" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-departement">Département</label>
+          <input type="text" id="insc-departement" name="departement" placeholder="Ex. Génie Logiciel" 
+          style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-filiere">Filière</label>
+          <input type="text" id="insc-filiere" name="filiere" placeholder="Ex. Informatique" 
+          style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-niveau-etude">Niveau d'étude</label>
+          <select id="insc-niveau-etude" name="niveau_etude" required style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);">
+            <option value="">-- Sélectionner --</option>
+            <option value="Bac+1">Bac+1</option>
+            <option value="Bac+2">Bac+2</option>
+            <option value="Licence (Bac+3)">Licence (Bac+3)</option>
+            <option value="Master 1 (Bac+4)">Master 1 (Bac+4)</option>
+            <option value="Master 2 (Bac+5)">Master 2 (Bac+5)</option>
+          </select>
+        </div>
+        <div>
+          <label for="insc-annee-academique">Année académique</label>
+          <input type="text" id="insc-annee-academique" name="annee_academique" required value="2026-2027" placeholder="2026-2027" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-diplome-prepare">Diplôme préparé</label>
+          <input type="text" id="insc-diplome-prepare" name="diplome_prepare" placeholder="Ex. Licence en Informatique" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-type-stage">Type de stage</label>
+          <select id="insc-type-stage" name="type_stage" required style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);">
+            <option value="">-- Sélectionner --</option>
+            <option value="Stage académique">Stage académique</option>
+            <option value="Stage de fin d'études">Stage Proffessionel</option>
+            <option value="Stage d'imprégnation">Stage d'imprégnation</option>
+          </select>
+        </div>
+        <div>
+          <label for="insc-domaine">Domaine</label>
+          <input type="text" id="insc-domaine" name="domaine" required placeholder="Ex. Développement logiciel / Réseaux" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-service-souhaite">Service souhaité (ID)</label>
+          <input type="number" id="insc-service-souhaite" name="service_souhaite" min="1" placeholder="Optionnel" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-date-debut">Date début souhaitée</label>
+          <input type="date" id="insc-date-debut" name="date_debut_souhaitee" required style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-date-fin">Date fin souhaitée</label>
+          <input type="date" id="insc-date-fin" name="date_fin_souhaitee" required style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+        <div>
+          <label for="insc-duree-souhaitee">Durée souhaitée (jours)</label>
+          <input type="number" id="insc-duree-souhaitee" name="duree_souhaitee" min="1" readonly placeholder="Calcul auto" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);" />
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px;">
+        <div>
+          <label for="insc-objectifs">Objectifs du stage</label>
+          <textarea id="insc-objectifs" name="objectifs" rows="3" placeholder="Objectifs pédagogiques et techniques..." style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);"></textarea>
+        </div>
+        <div>
+          <label for="insc-motivation">Motivation</label>
+          <textarea id="insc-motivation" name="motivation" rows="3" placeholder="Pourquoi souhaitez-vous effectuer ce stage..." style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bordure-stagiaire); background: var(--surface-douce-stagiaire); color: var(--texte-stagiaire);"></textarea>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px;">
+        <button type="reset" id="btn-reset-inscription-stagiaire" class="bouton-secondaire-stagiaire" 
+        style="padding: 10px 16px; cursor: pointer;">Réinitialiser</button>
+        <button type="submit" id="btn-submit-inscription-stagiaire" class="bouton-primaire-stagiaire" 
+        style="padding: 10px 20px; border-radius: 8px; color: #fff; cursor: pointer;">Soumettre l'inscription</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+(function initFormInscriptionStagiaire() {
+  const overlay = document.getElementById("section-inscription-stagiaire");
+  const carte = document.getElementById("carte-modale-inscription");
+  const form = document.getElementById("form-inscription-stagiaire");
+  const btnFermer = document.getElementById("btn-fermer-inscription-stagiaire");
+  const btnSubmit = document.getElementById("btn-submit-inscription-stagiaire");
+  const feedback = document.getElementById("insc-feedback-msg");
+  const dateDebut = document.getElementById("insc-date-debut");
+  const dateFin = document.getElementById("insc-date-fin");
+  const dureeInput = document.getElementById("insc-duree-souhaitee");
+  const toggleMdp = document.getElementById("insc-toggle-mdp");
+  const inputMdp = document.getElementById("insc-mot-de-passe");
+
+  if (!overlay || !form) return;
+
+  function ouvrirModale() {
+    overlay.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    setTimeout(() => document.getElementById("insc-nom")?.focus(), 40);
+  }
+
+  function fermerModale() {
+    overlay.style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  window.ouvrirInscriptionStagiaire = ouvrirModale;
+  window.fermerInscriptionStagiaire = fermerModale;
+
+  function afficherFeedback(type, message) {
+    if (!feedback) return;
+    feedback.style.display = "block";
+    feedback.style.backgroundColor = type === "ok" ? "rgba(22, 163, 74, 0.14)" : "rgba(220, 38, 38, 0.14)";
+    feedback.style.border = type === "ok" ? "1px solid #16a34a" : "1px solid #dc2626";
+    feedback.style.color = type === "ok" ? "#15803d" : "#b91c1c";
+    feedback.textContent = message;
+  }
+
+  function calculerDuree() {
+    if (!dateDebut?.value || !dateFin?.value) {
+      if (dureeInput) dureeInput.value = "";
+      return;
+    }
+    const d1 = new Date(dateDebut.value + "T00:00:00");
+    const d2 = new Date(dateFin.value + "T00:00:00");
+    const diffJours = Math.round((d2 - d1) / 86400000) + 1;
+    if (dureeInput) {
+      dureeInput.value = diffJours > 0 ? String(diffJours) : "";
+    }
+  }
+
+  dateDebut?.addEventListener("change", calculerDuree);
+  dateFin?.addEventListener("change", calculerDuree);
+  toggleMdp?.addEventListener("change", () => {
+    if (inputMdp) {
+      inputMdp.type = toggleMdp.checked ? "text" : "password";
+    }
+  });
+
+  document.querySelectorAll('[data-i18n="inscription"], a[href="#section-inscription-stagiaire"], [data-action="ouvrir-inscription"]').forEach((el) => {
+    if (el.closest("#section-inscription-stagiaire")) return;
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      ouvrirModale();
+    });
+  });
+
+  btnFermer?.addEventListener("click", fermerModale);
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay || (carte && !carte.contains(e.target))) {
+      fermerModale();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.style.display !== "none") {
+      fermerModale();
+    }
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    calculerDuree();
+
+    const payload = {
+      nom: document.getElementById("insc-nom")?.value.trim() || "",
+      prenom: document.getElementById("insc-prenom")?.value.trim() || "",
+      email: document.getElementById("insc-email")?.value.trim() || "",
+      telephone: document.getElementById("insc-telephone")?.value.trim() || null,
+      mot_de_passe: document.getElementById("insc-mot-de-passe")?.value || "",
+      role: "stagiaire",
+      institution_origine: document.getElementById("insc-institution-origine")?.value.trim() || "",
+      faculte: document.getElementById("insc-faculte")?.value.trim() || null,
+      departement: document.getElementById("insc-departement")?.value.trim() || null,
+      filiere: document.getElementById("insc-filiere")?.value.trim() || null,
+      niveau_etude: document.getElementById("insc-niveau-etude")?.value.trim() || "",
+      annee_academique: document.getElementById("insc-annee-academique")?.value.trim() || "",
+      diplome_prepare: document.getElementById("insc-diplome-prepare")?.value.trim() || null,
+      type_stage: document.getElementById("insc-type-stage")?.value.trim() || "",
+      domaine: document.getElementById("insc-domaine")?.value.trim() || "",
+      service_souhaite: document.getElementById("insc-service-souhaite")?.value ? Number(document.getElementById("insc-service-souhaite").value) : null,
+      date_debut_souhaitee: dateDebut?.value || "",
+      date_fin_souhaitee: dateFin?.value || "",
+      duree_souhaitee: dureeInput?.value ? Number(dureeInput.value) : null,
+      objectifs: document.getElementById("insc-objectifs")?.value.trim() || null,
+      motivation: document.getElementById("insc-motivation")?.value.trim() || null,
+      statut: "soumise"
+    };
+
+    const champsRequis = [
+      ["nom", payload.nom],
+      ["prénom", payload.prenom],
+      ["e-mail", payload.email],
+      ["mot de passe", payload.mot_de_passe],
+      ["institution d'origine", payload.institution_origine],
+      ["niveau d'étude", payload.niveau_etude],
+      ["année académique", payload.annee_academique],
+      ["type de stage", payload.type_stage],
+      ["domaine", payload.domaine],
+      ["date de début", payload.date_debut_souhaitee],
+      ["date de fin", payload.date_fin_souhaitee]
+    ];
+    const manquant = champsRequis.find(([, val]) => !val);
+    if (manquant) {
+      afficherFeedback("err", "Veuillez renseigner le champ obligatoire : " + manquant[0] + ".");
+      return;
+    }
+
+    if (payload.date_fin_souhaitee < payload.date_debut_souhaitee) {
+      afficherFeedback("err", "La date de fin souhaitée doit être postérieure ou égale à la date de début.");
+      return;
+    }
+
+    if (btnSubmit) btnSubmit.disabled = true;
+    try {
+      let reponse = null;
+      if (typeof ApiClient !== "undefined" && typeof ApiClient.requete === "function") {
+        reponse = await ApiClient.requete("/auth/register", {
+          methode: "POST",
+          corps: payload
+        });
+      } else {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const details = Array.isArray(data?.erreurs)
+            ? data.erreurs.map((errItem) => errItem.msg || errItem.message).filter(Boolean).join(" • ")
+            : "";
+          throw new Error(details || data?.message || ("Erreur HTTP " + res.status));
+        }
+        reponse = data;
+      }
+
+      try {
+        localStorage.removeItem("token");
+        localStorage.removeItem("jwt");
+        localStorage.removeItem("auth_token");
+        sessionStorage.setItem("login_prefill_email", payload.email);
+      } catch (_) {}
+
+      afficherFeedback("ok", "Inscription réussie. Veuillez cliquer sur « Se connecter » pour ouvrir votre session.");
+      form.reset();
+      if (inputMdp) inputMdp.type = "password";
+      if (toggleMdp) toggleMdp.checked = false;
+      if (dureeInput) dureeInput.value = "";
+
+      setTimeout(() => {
+        const modaleLogin = document.querySelector("#modal-login, #login-modal, [data-modal='login'], .modal-login");
+        const champEmailLogin = document.querySelector("#login-email, #email-connexion, input[name='email'][type='email']:not(#insc-email)");
+        if (champEmailLogin) {
+          champEmailLogin.value = payload.email;
+        }
+        if (modaleLogin) {
+          modaleLogin.classList.remove("hidden", "cache", "d-none");
+          modaleLogin.style.display = "flex";
+        } else {
+          window.location.href = "/pages/login.html?email=" + encodeURIComponent(payload.email);
+        }
+      }, 450)
+    } catch (err) {
+      afficherFeedback("err", err?.message || "Impossible d'enregistrer l'inscription stagiaire pour le moment.");
+    } finally {
+      if (btnSubmit) btnSubmit.disabled = false;
+    }
+  });
+})();
+</script>
+<section class="grille-modules-stagiaire" id="grille-modules">
+      <div class="carte-module-stagiaire">
+        <div class="carte-module-label" data-i18n="mod1_cat">Dossier &amp; Admission</div>
+        <div class="carte-module-titre" data-i18n="mod1_titre">Demandes de stage</div>
+        <div class="carte-module-texte" data-i18n="mod1_desc">Soumission des candidatures, pièces justificatives et suivi des décisions.</div>
+      </div>
+
+      <div class="carte-module-stagiaire">
+        <div class="carte-module-label" data-i18n="mod2_cat">Orientation</div>
+        <div class="carte-module-titre" data-i18n="mod2_titre">Services &amp; Mouvements</div>
+        <div class="carte-module-texte" data-i18n="mod2_desc">Affectations aux services, changements de poste et suivi des déplacements.</div>
+      </div>
+
+      <div class="carte-module-stagiaire">
+        <div class="carte-module-label" data-i18n="mod3_cat">Progression</div>
+        <div class="carte-module-titre" data-i18n="mod3_titre">Activités &amp; Rapports</div>
+        <div class="carte-module-texte" data-i18n="mod3_desc">Tâches assignées, journal d'activités et rapports périodiques ou finaux.</div>
+      </div>
+
+      <div class="carte-module-stagiaire">
+        <div class="carte-module-label" data-i18n="mod4_cat">Suivi &amp; Bilan</div>
+        <div class="carte-module-titre" data-i18n="mod4_titre">Présences &amp; Évaluations</div>
+        <div class="carte-module-texte" data-i18n="mod4_desc">Suivi de l'assiduité quotidienne et retours d'évaluation de l'encadreur.</div>
+      </div>
+    </section>
+
+    <footer class="accueil-pied">
+      <span data-i18n="footer_bienvenue">© 2026 — Gestion des Mouvements des Stagiaires au Sein d'une Institution.</span>
+      <span data-i18n="roles_bienvenue">Stagiaires • Encadreurs • Responsables &amp; Administration</span>
+    </footer>
+  </main>
+
+  <script src="/javascript/noyau/themes.js"></script>
+  <script src="/javascript/noyau/trads.js"></script>
+  <script>
+    (() => {
+      const LANGUES = ['fr', 'en', 'sw'];
+      const PALETTE = [
+        { id: 'bleu-royal', label: 'Bleu', couleur: '#2563EB', secondaire: '#0D9488' },
+        { id: 'emeraude', label: 'Vert', couleur: '#059669', secondaire: '#2563EB' },
+        { id: 'violet', label: 'Violet', couleur: '#7C3AED', secondaire: '#DB2777' },
+        { id: 'ambre', label: 'Ambre', couleur: '#D97706', secondaire: '#0284C7' },
+        { id: 'rose', label: 'Rose', couleur: '#DB2777', secondaire: '#7C3AED' },
+        { id: 'cyan', label: 'Cyan', couleur: '#0284C7', secondaire: '#059669' },
+        { id: 'indigo', label: 'Indigo', couleur: '#4F46E5', secondaire: '#D97706' },
+        { id: 'corail', label: 'Corail', couleur: '#EA580C', secondaire: '#2563EB' },
+        { id: 'sarcelle', label: 'Teal', couleur: '#0D9488', secondaire: '#4F46E5' }
+      ];
+
+      const DICT = {
+        fr: {
+          page_title: "Bienvenue - Gestion des Mouvements Des Stagiaires Au Sein d'une Institution.",
+          app_titre: 'Gestion des Stagiaires',
+          bienvenue_badge_stagiaire: 'Espace Bienvenue Stagiaires',
+          bienvenue_pill: 'Bienvenue aux Stagiaires',
+          bienvenue_titre_stagiaire: "Bienvenue sur la page d'accueil De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.",
+          bienvenue_desc_stagiaire: "Préparez votre candidature, suivez l'avancement de votre demande de stage, consultez votre affectation et vos mouvements entre services, déposez vos rapports d'activité et suivez vos présences et évaluations.",
+          se_connecter: 'Se connecter',
+          inscription: 'Inscription stagiaire',
+          parcours_stagiaire_titre: 'Votre parcours de stage en 3 étapes',
+          etape1_titre: 'Candidature & Dossier',
+          etape1_desc: 'Créez votre compte, soumettez votre dossier et suivez sa validation.',
+          etape2_titre: 'Affectation & Mouvements',
+          etape2_desc: "Découvrez votre service d'accueil, votre encadreur et vos mouvements.",
+          etape3_titre: 'Activités, Présences & Évaluation',
+          etape3_desc: 'Partagez vos tâches et rapports, marquez vos présences et consultez votre bilan.',
+          mod1_cat: 'Dossier & Admission',
+          mod1_titre: 'Demandes de stage',
+          mod1_desc: 'Soumission des candidatures, pièces justificatives et suivi des décisions.',
+          mod2_cat: 'Orientation',
+          mod2_titre: 'Services & Mouvements',
+          mod2_desc: 'Affectations aux services, changements de poste et suivi des déplacements.',
+          mod3_cat: 'Progression',
+          mod3_titre: 'Activités & Rapports',
+          mod3_desc: "Tâches assignées, journal d'activités et rapports périodiques ou finaux.",
+          mod4_cat: 'Suivi & Bilan',
+          mod4_titre: 'Présences & Évaluations',
+          mod4_desc: "Suivi de l'assiduité quotidienne et retours d'évaluation de l'encadreur.",
+          footer_bienvenue: "© 2026 — Gestion des Mouvements des Stagiaires au Sein d'une Institution.",
+          roles_bienvenue: 'Stagiaires • Encadreurs • Responsables & Administration',
+          title_langue: 'Langue (FR / EN / SW)',
+          title_couleur: 'Couleur',
+          title_theme: 'Mode sombre / clair',
+          mode_clair: 'Mode clair',
+          mode_sombre: 'Mode sombre'
+        },
+        en: {
+          page_title: 'Welcome - Intern Movement Management Within an Institution.',
+          app_titre: 'Intern Management',
+          bienvenue_badge_stagiaire: 'Intern Welcome Portal',
+          bienvenue_pill: 'Welcome Interns',
+          bienvenue_titre_stagiaire: 'Welcome to the home page of Intern Movement Management Within an Institution.',
+          bienvenue_desc_stagiaire: 'Prepare your application, track your internship request status, check your placement and movement across departments, submit activity reports, and monitor attendance and evaluations.',
+          se_connecter: 'Sign in',
+          inscription: 'Intern registration',
+          parcours_stagiaire_titre: 'Your internship journey in 3 steps',
+          etape1_titre: 'Application & File',
+          etape1_desc: 'Create your account, submit your file, and track approval.',
+          etape2_titre: 'Placement & Movements',
+          etape2_desc: 'View your assigned department, supervisor, and movement updates.',
+          etape3_titre: 'Activities, Attendance & Evaluation',
+          etape3_desc: 'Share tasks and reports, log attendance, and review your evaluation.',
+          mod1_cat: 'Application & Admission',
+          mod1_titre: 'Internship Requests',
+          mod1_desc: 'Submit applications, supporting documents, and follow decisions.',
+          mod2_cat: 'Placement',
+          mod2_titre: 'Departments & Movements',
+          mod2_desc: 'Department assignments, role transfers, and movement tracking.',
+          mod3_cat: 'Progress',
+          mod3_titre: 'Activities & Reports',
+          mod3_desc: 'Assigned tasks, activity log, and periodic or final reports.',
+          mod4_cat: 'Tracking & Review',
+          mod4_titre: 'Attendance & Evaluations',
+          mod4_desc: 'Daily attendance tracking and supervisor evaluation feedback.',
+          footer_bienvenue: '© 2026 — Intern Movement Management Within an Institution.',
+          roles_bienvenue: 'Interns • Supervisors • Managers & Administration',
+          title_langue: 'Language (FR / EN / SW)',
+          title_couleur: 'Color',
+          title_theme: 'Dark / light mode',
+          mode_clair: 'Light mode',
+          mode_sombre: 'Dark mode'
+        },
+        sw: {
+          page_title: 'Karibu - Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi.',
+          app_titre: 'Usimamizi wa Wanafunzi wa Mafunzo',
+          bienvenue_badge_stagiaire: 'Eneo la Karibu Wanafunzi',
+          bienvenue_pill: 'Karibu Wanafunzi wa Mafunzo',
+          bienvenue_titre_stagiaire: 'Karibu kwenye ukurasa wa nyumbani wa Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi.',
+          bienvenue_desc_stagiaire: 'Andaa ombi lako, fuatilia hali ya maombi yako ya mafunzo, angalia upangaji wako na mienendo kati ya idara, wasilisha ripoti za shughuli, na fuatilia mahudhurio na tathmini.',
+          se_connecter: 'Ingia',
+          inscription: 'Usajili wa mwanafunzi',
+          parcours_stagiaire_titre: 'Hatua 3 za safari yako ya mafunzo',
+          etape1_titre: 'Maombi na Hati',
+          etape1_desc: 'Fungua akaunti, wasilisha hati zako, na fuatilia idhini.',
+          etape2_titre: 'Upangaji na Mienendo',
+          etape2_desc: 'Jua idara yako, msimamizi wako, na mabadiliko ya mienendo.',
+          etape3_titre: 'Shughuli, Mahudhurio na Tathmini',
+          etape3_desc: 'Shiriki kazi na ripoti, rekodi mahudhurio, na angalia tathmini yako.',
+          mod1_cat: 'Maombi na Upokeaji',
+          mod1_titre: 'Maombi ya Mafunzo',
+          mod1_desc: 'Kutuma maombi, nyaraka muhimu, na kufuatilia maamuzi.',
+          mod2_cat: 'Mwelekeo',
+          mod2_titre: 'Idara na Mienendo',
+          mod2_desc: 'Upangaji kwenye idara, uhamisho, na ufuatiliaji wa mienendo.',
+          mod3_cat: 'Maendeleo',
+          mod3_titre: 'Shughuli na Ripoti',
+          mod3_desc: 'Kazi zilizopangiwa, kumbukumbu ya shughuli, na ripoti.',
+          mod4_cat: 'Ufuatiliaji na Matokeo',
+          mod4_titre: 'Mahudhurio na Tathmini',
+          mod4_desc: 'Ufuatiliaji wa mahudhurio ya kila siku na maoni ya tathmini.',
+          footer_bienvenue: '© 2026 — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi.',
+          roles_bienvenue: 'Wanafunzi • Wasimamizi • Wakuu na Utawala',
+          title_langue: 'Lugha (FR / EN / SW)',
+          title_couleur: 'Rangi',
+          title_theme: 'Hali ya giza / mwanga',
+          mode_clair: 'Hali ya mwanga',
+          mode_sombre: 'Hali ya giza'
+        }
+      };
+
+      const state = {
+        langue: 'fr',
+        mode: 'clair',
+        couleurId: 'bleu-royal',
+        couleurHex: '#2563EB',
+        couleurSecondaire: '#0D9488'
+      };
+
+      function loadState() {
+        const l = (localStorage.getItem('langue') || document.documentElement.lang || 'fr').toLowerCase();
+        state.langue = LANGUES.includes(l) ? l : 'fr';
+        state.mode = (localStorage.getItem('bbs_theme_mode') || (localStorage.getItem('theme_sombre') === '1' ? 'sombre' : 'clair')).toLowerCase() === 'sombre' ? 'sombre' : 'clair';
+        const hex = localStorage.getItem('tdb_couleur_menu') || localStorage.getItem('bbs_theme_couleur_perso') || PALETTE[0].couleur;
+        const found = PALETTE.find((c) => c.couleur.toLowerCase() === hex.toLowerCase());
+        state.couleurId = found ? found.id : (localStorage.getItem('bbs_theme_couleur') || 'personnalise');
+        state.couleurHex = /^#[0-9a-fA-F]{3,8}$/.test(hex) ? hex : PALETTE[0].couleur;
+        state.couleurSecondaire = found ? found.secondaire : '#0D9488';
+      }
+
+      function saveState() {
+        localStorage.setItem('langue', state.langue);
+        localStorage.setItem('bbs_theme_mode', state.mode);
+        localStorage.setItem('theme_sombre', state.mode === 'sombre' ? '1' : '0');
+        localStorage.setItem('bbs_theme_couleur', state.couleurId);
+        localStorage.setItem('tdb_couleur_menu', state.couleurHex);
+      }
+
+      function renderLang() {
+        const dict = DICT[state.langue] || DICT.fr;
+        document.documentElement.lang = state.langue;
+        if (dict.page_title) document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-title');
+          if (key && dict[key]) el.setAttribute('title', dict[key]);
+        });
+
+        const btnLang = document.getElementById('bouton-langue');
+        if (btnLang) btnLang.textContent = state.langue.toUpperCase();
+
+        document.querySelectorAll('.option-langue').forEach((opt) => {
+          opt.classList.toggle('active', opt.getAttribute('data-lang') === state.langue);
+        });
+
+        const btnTheme = document.getElementById('bouton-theme');
+        if (btnTheme) btnTheme.textContent = state.mode === 'sombre' ? dict.mode_clair : dict.mode_sombre;
+      }
+
+      function renderTheme() {
+        const isDark = state.mode === 'sombre';
+        document.documentElement.classList.toggle('mode-sombre', isDark);
+        document.body.classList.toggle('mode-sombre', isDark);
+        document.documentElement.setAttribute('data-theme', state.mode);
+        document.body.setAttribute('data-theme', state.mode);
+
+        document.documentElement.style.setProperty('--accent-stagiaire', state.couleurHex);
+        document.documentElement.style.setProperty('--accent-secondaire', state.couleurSecondaire);
+        document.documentElement.style.setProperty('--couleur-menu', state.couleurHex);
+        document.documentElement.style.setProperty('--primaire', state.couleurHex);
+
+        const btnCouleur = document.getElementById('bouton-couleur');
+        if (btnCouleur) btnCouleur.style.borderColor = state.couleurHex;
+
+        document.querySelectorAll('.pastille-choix-couleur').forEach((p) => {
+          p.classList.toggle('active', (p.getAttribute('data-couleur') || '').toLowerCase() === state.couleurHex.toLowerCase());
+        });
+
+        renderLang();
+      }
+
+      function setLang(code) {
+        state.langue = LANGUES.includes(code) ? code : 'fr';
+        saveState();
+        try {
+          if (window.Trads && typeof window.Trads.definirLangue === 'function') {
+            window.Trads.definirLangue(state.langue);
+          }
+        } catch (_) {}
+        renderLang();
+      }
+
+      function setColor(itemOrHex) {
+        if (typeof itemOrHex === 'string') {
+          const found = PALETTE.find((c) => c.couleur.toLowerCase() === itemOrHex.toLowerCase());
+          state.couleurId = found ? found.id : 'personnalise';
+          state.couleurHex = itemOrHex;
+          state.couleurSecondaire = found ? found.secondaire : '#0D9488';
+        } else if (itemOrHex && itemOrHex.couleur) {
+          state.couleurId = itemOrHex.id;
+          state.couleurHex = itemOrHex.couleur;
+          state.couleurSecondaire = itemOrHex.secondaire || '#0D9488';
+        }
+        saveState();
+        renderTheme();
+      }
+
+      function setMode(mode) {
+        state.mode = mode === 'sombre' ? 'sombre' : 'clair';
+        saveState();
+        renderTheme();
+      }
+
+      function buildPalette() {
+        const grid = document.getElementById('grille-couleurs');
+        if (!grid) return;
+        grid.innerHTML = '';
+        PALETTE.forEach((item) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pastille-choix-couleur';
+          b.style.backgroundColor = item.couleur;
+          b.title = item.label;
+          b.setAttribute('data-couleur', item.couleur);
+          b.textContent = item.label.slice(0, 2).toUpperCase();
+          b.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setColor(item);
+            document.getElementById('groupe-couleur')?.classList.remove('ouvert');
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      function init() {
+        loadState();
+        saveState();
+        buildPalette();
+        renderTheme();
+        renderLang();
+
+        const gLang = document.getElementById('groupe-langue');
+        const bLang = document.getElementById('bouton-langue');
+        const gCouleur = document.getElementById('groupe-couleur');
+        const bCouleur = document.getElementById('bouton-couleur');
+        const bTheme = document.getElementById('bouton-theme');
+
+        if (bLang) {
+          bLang.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const next = LANGUES[(LANGUES.indexOf(state.langue) + 1) % LANGUES.length];
+            setLang(next);
+          });
+        }
+
+        document.querySelectorAll('.option-langue').forEach((opt) => {
+          opt.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setLang(opt.getAttribute('data-lang'));
+            gLang?.classList.remove('ouvert');
+          });
+        });
+
+        if (bCouleur) {
+          bCouleur.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const idx = PALETTE.findIndex((c) => c.couleur.toLowerCase() === state.couleurHex.toLowerCase());
+            setColor(PALETTE[(idx + 1) % PALETTE.length]);
+          });
+        }
+
+        if (bTheme) {
+          bTheme.addEventListener('click', (e) => {
+            e.preventDefault();
+            setMode(state.mode === 'sombre' ? 'clair' : 'sombre');
+          });
+        }
+
+        document.addEventListener('click', (e) => {
+          if (gLang && !gLang.contains(e.target)) gLang.classList.remove('ouvert');
+          if (gCouleur && !gCouleur.contains(e.target)) gCouleur.classList.remove('ouvert');
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+  <script src="/javascript/noyau/notifications.js"></script>
+  <script src="javascript/noyau/page_hote.js"></script>
+
+<script>
+/* __SYNC_BARRE_SUP_INDEX__ */
+(function () {
+  const TEXTE = "Pages d Accueil  De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.";
+  const ANCIEN = /Tableau de bord\s+De Gestion Des Mouvements\s+Des Stagiaires Au Sein d'une Institution\./i;
+  function appliquer() {
+    const candidats = document.querySelectorAll("header *, nav *, [id*='barre'] *, [id*='top'] *, [class*='barre'] *, [class*='top'] *, [class*='header'] *");
+    for (const el of candidats) {
+      if (el.children.length === 0 && ANCIEN.test(el.textContent || "")) {
+        el.textContent = TEXTE;
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", appliquer);
+  } else {
+    appliquer();
+  }
+  setTimeout(appliquer, 200);
+  setTimeout(appliquer, 800);
+})();
+</script>
+
+<script>
+/* __LOGIQUE_RECHERCHE_TOPBAR_INDEX__ */
+(function () {
+  const btn = document.getElementById("bouton-recherche");
+  const groupe = document.getElementById("groupe-recherche");
+  const input = document.getElementById("champ-recherche-index");
+  if (!btn || !groupe || !input) return;
+
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const ouvert = groupe.classList.toggle("ouvert");
+    if (ouvert) setTimeout(() => input.focus(), 30);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!groupe.contains(e.target)) groupe.classList.remove("ouvert");
+  });
+
+  input.addEventListener("input", function () {
+    const q = String(input.value || "").trim().toLowerCase();
+    const cibles = document.querySelectorAll(".carte-module, .accueil-etape, .etape-parcours, [class*='carte']");
+    cibles.forEach((el) => {
+      if (el.closest(".topbar-bienvenue")) return;
+      const txt = (el.textContent || "").toLowerCase();
+      el.style.outline = (q && txt.includes(q)) ? "2px solid #2563eb" : "";
+      if (q) {
+        el.style.display = txt.includes(q) ? "" : "none";
+      } else {
+        el.style.display = "";
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* __NETTOYER_DOUBLONS_RECHERCHE_ET_NOTIF_INDEX__ */
+(function () {
+  function nettoyerTopbar() {
+    const barre = document.querySelector(".topbar-bienvenue");
+    if (!barre) return;
+
+    // Supprimer les doublons de boutons / groupes recherche
+    const groupesRech = barre.querySelectorAll("#groupe-recherche");
+    groupesRech.forEach((el, idx) => {
+      if (idx > 0) el.remove();
+    });
+
+    const btnsRech = barre.querySelectorAll("#bouton-recherche, [id*='recherche' i], [aria-label*='recherche' i]");
+    btnsRech.forEach((el, idx) => {
+      const groupe = el.closest(".groupe-outil");
+      if (idx > 0) {
+        if (groupe && barre.querySelectorAll("#groupe-recherche").length === 0) {
+          groupe.remove();
+        } else if (!groupe) {
+          el.remove();
+        }
+      }
+    });
+
+    // Retirer les éléments de notification dans la barre supérieure
+    const notifs = barre.querySelectorAll("[id*='notif' i], [class*='notif' i], [aria-label*='notif' i], [title*='notif' i]");
+    notifs.forEach((el) => el.remove());
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", nettoyerTopbar);
+  } else {
+    nettoyerTopbar();
+  }
+  setTimeout(nettoyerTopbar, 150);
+  setTimeout(nettoyerTopbar, 600);
+})();
+</script>
+
+<script>
+/* __GARDER_RECHERCHE_PRES_LANGUE__ */
+(function () {
+  function placerRecherchePresLangue() {
+    const btnLang = document.getElementById("bouton-langue");
+    const grpLang = btnLang ? btnLang.closest(".groupe-outil") : null;
+    const grpRech = document.getElementById("groupe-recherche");
+
+    // Supprimer tout bouton recherche orphelin ou collé au badge Espace Bienvenue Stagiaires
+    document.querySelectorAll("#bouton-recherche, [aria-label='Recherche']").forEach((b) => {
+      const g = b.closest(".groupe-outil");
+      if (grpRech && g !== grpRech) {
+        (g || b).remove();
+      }
+    });
+
+    if (grpRech && grpLang && grpLang.parentNode) {
+      if (grpLang.previousElementSibling !== grpRech) {
+        grpLang.parentNode.insertBefore(grpRech, grpLang);
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", placerRecherchePresLangue);
+  } else {
+    placerRecherchePresLangue();
+  }
+  setTimeout(placerRecherchePresLangue, 200);
+  setTimeout(placerRecherchePresLangue, 700);
+})();
+</script>
+
+<script>
+/* __GARDER_SEULEMENT_INSCRIPTION_CONNEXION_INDEX__ */
+(function () {
+  function garderSeulementAuthTopbar() {
+    const actions = document.querySelector(".topbar-bienvenue .actions-header");
+    if (!actions) return;
+    actions.querySelectorAll(".groupe-outil, #bouton-recherche, #bouton-langue, #bouton-couleur, #bouton-theme, .menu-flottant-outil").forEach((el) => el.remove());
+    document.querySelectorAll(".topbar-bienvenue .menu-flottant-outil").forEach((el) => el.remove());
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", garderSeulementAuthTopbar);
+  } else {
+    garderSeulementAuthTopbar();
+  }
+  setTimeout(garderSeulementAuthTopbar, 150);
+  setTimeout(garderSeulementAuthTopbar, 600);
+})();
+</script>
+
+<script>
+/* __NETTOYER_TITRE_ICONE_GESTION_STAGIAIRES_TOPBAR__ */
+(function () {
+  function nettoyerMarqueTopbar() {
+    const marque = document.querySelector(".topbar-bienvenue .marque-bienvenue");
+    if (!marque) return;
+    marque.querySelectorAll(".pastille-accent, [data-i18n='app_titre'], strong").forEach((el) => el.remove());
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", nettoyerMarqueTopbar);
+  } else {
+    nettoyerMarqueTopbar();
+  }
+  setTimeout(nettoyerMarqueTopbar, 150);
+  setTimeout(nettoyerMarqueTopbar, 600);
+})();
+</script>
+</body>
+</html>

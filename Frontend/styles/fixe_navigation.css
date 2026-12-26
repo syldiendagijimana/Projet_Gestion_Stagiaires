@@ -1,0 +1,445 @@
+/* Maintenir la barre latérale et la barre supérieure visibles en permanence */
+.app-shell {
+  min-height: 100vh;
+  align-items: flex-start;
+}
+
+.barre-laterale,
+aside.barre-laterale,
+.sidebar,
+aside.sidebar {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow-y: auto !important;
+  z-index: 1050 !important;
+  flex-shrink: 0 !important;
+}
+
+.zone-principale {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.barre-superieure,
+header.barre-superieure,
+.topbar,
+header.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1040 !important;
+  backdrop-filter: blur(6px);
+}
+
+/* S'assurer que les modales de détail restent au-dessus de la zone de contenu sans masquer la barre latérale ni la barre supérieure */
+.pm-modale-voile,
+.hist-modale-voile,
+.modale-backdrop:not(.hidden) {
+  z-index: 1020 !important;
+}
+
+#carte-profil-sidebar,
+.carte-profil-sidebar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .infos-profil-sidebar,
+.carte-profil-sidebar .infos-profil-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .nom-profil-sidebar,
+.carte-profil-sidebar .nom-profil-sidebar,
+#carte-profil-sidebar .role-profil-sidebar,
+.carte-profil-sidebar .role-profil-sidebar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* __correctifDefinitifCarteProfilSidebar */
+
+#carte-profil-sidebar,
+.carte-profil-sidebar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .avatar-profil-sidebar,
+.carte-profil-sidebar .avatar-profil-sidebar {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .infos-profil-sidebar,
+.carte-profil-sidebar .infos-profil-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .nom-profil-sidebar,
+.carte-profil-sidebar .nom-profil-sidebar {
+  display: block !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .role-profil-sidebar,
+.carte-profil-sidebar .role-profil-sidebar {
+  display: block !important;
+  color: #e2e8f0 !important;
+  font-weight: 400 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  visibility: visible !important;
+  opacity: 0.92 !important;
+}
+
+
+#carte-profil-sidebar .avatar-profil-sidebar,
+.carte-profil-sidebar .avatar-profil-sidebar {
+  position: relative !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#carte-profil-sidebar .avatar-profil-sidebar img,
+.carte-profil-sidebar .avatar-profil-sidebar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#carte-profil-sidebar .avatar-profil-sidebar .initiales-fallback-sidebar,
+.carte-profil-sidebar .avatar-profil-sidebar .initiales-fallback-sidebar {
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+
+.visionneuse-photo-sidebar {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.82);
+  padding: 20px;
+}
+
+.visionneuse-photo-sidebar.ouverte {
+  display: flex;
+}
+
+.visionneuse-photo-carte {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 14px;
+  max-width: 90vw;
+  max-height: 90vh;
+  width: min(720px, 92vw);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.visionneuse-photo-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #1e293b;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.visionneuse-photo-titre {
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visionneuse-photo-controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.visionneuse-zoom-pct {
+  min-width: 46px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.visionneuse-btn {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #334155;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.visionneuse-btn:hover {
+  background: #475569;
+}
+
+.visionneuse-btn-accent {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.visionneuse-btn-fermer {
+  background: #dc2626;
+  border-color: #ef4444;
+}
+
+.visionneuse-photo-zone {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  min-height: 280px;
+  max-height: 75vh;
+  background: #020617;
+}
+
+#img-visionneuse-photo-sidebar {
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.15s ease;
+  cursor: zoom-in;
+}
+
+
+#carte-profil-sidebar .avatar-profil-sidebar,
+.carte-profil-sidebar .avatar-profil-sidebar,
+#carte-profil-sidebar .avatar-profil-sidebar img,
+.carte-profil-sidebar .avatar-profil-sidebar img {
+  cursor: zoom-in !important;
+  pointer-events: auto !important;
+}
+
+#carte-profil-sidebar .badge-camera-mini,
+.carte-profil-sidebar .badge-camera-mini {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 2 !important;
+}
+
+
+/* __layoutPropreBarreSuperieureEtProfil */
+.barre-laterale,
+aside,
+.sidebar {
+  width: 260px !important;
+  min-width: 260px !important;
+  max-width: 260px !important;
+}
+
+#carte-profil-sidebar,
+.carte-profil-sidebar {
+  width: calc(100% - 20px) !important;
+  margin: 10px !important;
+  padding: 10px 12px !important;
+  min-height: 62px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  overflow: visible !important;
+}
+
+#carte-profil-sidebar .avatar-profil-sidebar,
+.carte-profil-sidebar .avatar-profil-sidebar {
+  position: relative !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: zoom-in !important;
+}
+
+#carte-profil-sidebar .avatar-profil-sidebar img,
+.carte-profil-sidebar .avatar-profil-sidebar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  cursor: zoom-in !important;
+}
+
+#carte-profil-sidebar .infos-profil-sidebar,
+.carte-profil-sidebar .infos-profil-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  max-width: calc(100% - 52px) !important;
+}
+
+#carte-profil-sidebar .nom-profil-sidebar,
+.carte-profil-sidebar .nom-profil-sidebar {
+  display: block !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#carte-profil-sidebar .role-profil-sidebar,
+.carte-profil-sidebar .role-profil-sidebar {
+  display: block !important;
+  color: #e2e8f0 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.barre-superieure,
+.topbar,
+.top-bar,
+.header-principal,
+header.barre-superieure {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 900 !important;
+  max-height: 76px !important;
+  overflow: visible !important;
+}
+
+/* __profilSidebarTexteEtPhotoVisibles */
+.barre-laterale,
+aside,
+.sidebar {
+  width: 270px !important;
+  min-width: 270px !important;
+  max-width: 270px !important;
+}
+
+#carte-profil-sidebar,
+.carte-profil-sidebar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: calc(100% - 20px) !important;
+  margin: 10px !important;
+  padding: 10px 12px !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+#carte-profil-sidebar .infos-profil-sidebar,
+.carte-profil-sidebar .infos-profil-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: calc(100% - 54px) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#carte-profil-sidebar .nom-profil-sidebar,
+.carte-profil-sidebar .nom-profil-sidebar,
+#carte-profil-sidebar .role-profil-sidebar,
+.carte-profil-sidebar .role-profil-sidebar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+/* === ALIGNEMENT HAUT IDENTIQUE TABLEAU DE BORD === */
+html,
+body {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#app-shell,
+.app-shell,
+.zone-principale {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.zone-principale > .barre-superieure,
+.zone-principale > header.barre-superieure {
+  margin-top: 0 !important;
+}
+/* === FIN ALIGNEMENT HAUT IDENTIQUE TABLEAU DE BORD === */

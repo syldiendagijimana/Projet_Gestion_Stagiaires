@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion - Gestion des Stagiaires</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="stylesheet" href="/styles/mise_en_page.css" />
+  <link rel="stylesheet" href="/styles/formulaires.css" />
+  <link rel="stylesheet" href="/styles/themes.css" />
+  <link rel="stylesheet" href="/styles/adaptatif.css" />
+  <link rel="stylesheet" href="/styles/theme_dynamique.css" />
+  <link rel="stylesheet" href="/styles/fixe_navigation.css" />
+  <style>
+    .login-shell {
+      --lg-accent: var(--primaire, #1d4ed8);
+      --lg-accent-soft: color-mix(in srgb, var(--lg-accent) 12%, transparent);
+      --lg-surface: var(--surface, #ffffff);
+      --lg-surface-alt: var(--surface-secondaire, #f8fafc);
+      --lg-bg: var(--fond-page, #f1f5f9);
+      --lg-text: var(--texte-principal, #0f172a);
+      --lg-muted: var(--texte-secondaire, #475569);
+      --lg-border: var(--bordure, #cbd5e1);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px 16px;
+      background:
+        radial-gradient(circle at 12% 10%, var(--lg-accent-soft), transparent 42%),
+        radial-gradient(circle at 88% 90%, color-mix(in srgb, var(--lg-accent) 8%, transparent), transparent 45%),
+        var(--lg-bg);
+      color: var(--lg-text);
+      box-sizing: border-box;
+    }
+
+    .login-shell *,
+    .login-shell *::before,
+    .login-shell *::after {
+      box-sizing: border-box;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--lg-surface);
+      color: var(--lg-text);
+      border: 1px solid var(--lg-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: loginFadeIn 0.28s ease-out both;
+    }
+
+    @keyframes loginFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .login-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--lg-border);
+      background: var(--lg-surface-alt);
+      color: var(--lg-text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .login-back-link:hover,
+    .login-back-link:focus-visible {
+      border-color: var(--lg-accent);
+      color: var(--lg-accent);
+      outline: none;
+    }
+
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--lg-accent-soft);
+      color: var(--lg-accent);
+      white-space: nowrap;
+    }
+
+    .login-header h1 {
+      margin: 8px 0 4px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--lg-text);
+    }
+
+    .login-header p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--lg-muted);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .login-field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--lg-text);
+    }
+
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-input-icon {
+      position: absolute;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      color: var(--lg-muted);
+      pointer-events: none;
+    }
+
+    .login-input-wrap input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--lg-border);
+      background: var(--lg-surface-alt);
+      color: var(--lg-text);
+      font-size: 0.88rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .login-input-wrap input.has-toggle {
+      padding-right: 38px;
+    }
+
+    .login-input-wrap input:focus {
+      outline: none;
+      border-color: var(--lg-accent);
+      box-shadow: 0 0 0 3px var(--lg-accent-soft);
+    }
+
+    .login-eye-btn {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--lg-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .login-eye-btn:hover,
+    .login-eye-btn:focus-visible {
+      background: var(--lg-accent-soft);
+      color: var(--lg-accent);
+      outline: none;
+    }
+
+    .icone-mdp-moderne {
+      display: inline-block;
+      flex-shrink: 0;
+      color: currentColor;
+    }
+
+    .login-submit {
+      margin-top: 4px;
+      width: 100%;
+      padding: 10.5px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--lg-accent);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+
+    .login-submit:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .login-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .login-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .login-error {
+      margin: 0;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: #dc2626;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .login-demo {
+      padding-top: 12px;
+      border-top: 1px solid var(--lg-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .login-demo-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lg-muted);
+    }
+
+    .login-demo-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .login-demo-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--lg-border);
+      background: var(--lg-surface-alt);
+      color: var(--lg-text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .login-demo-chip:hover,
+    .login-demo-chip:focus-visible {
+      border-color: var(--lg-accent);
+      background: var(--lg-accent-soft);
+      color: var(--lg-accent);
+      outline: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-card,
+      .login-back-link,
+      .login-input-wrap input,
+      .login-eye-btn,
+      .login-submit,
+      .login-demo-chip {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body data-page="login">
+  <section id="vue-connexion" class="ecran-connexion login-shell">
+    <div class="carte-connexion login-card">
+      <div class="entete-connexion login-header">
+        <div class="login-topbar">
+          <a href="/index.html" class="bouton-lien login-back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m12 19-7-7 7-7"></path>
+            </svg>
+            <span>Accueil</span>
+          </a>
+          <span class="badge-app login-badge" data-i18n="app_badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 2 8l10 5 10-5-10-5Z"></path>
+              <path d="M6 10.5v5.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5"></path>
+            </svg>
+            <span>Suivi &amp; Mouvements</span>
+          </span>
+        </div>
+        <h1 data-i18n="app_titre">Gestion des Stagiaires</h1>
+        <p data-i18n="connexion_sous_titre">Connectez-vous à votre espace institutionnel</p>
+      </div>
+
+      <form id="formulaire-connexion" class="formulaire login-form">
+        <div class="champ login-field">
+          <label for="email-connexion" data-i18n="email">Adresse e-mail</label>
+          <div class="login-input-wrap">
+            <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <input id="email-connexion" name="email" type="email" required autocomplete="username" placeholder="exemple@institution.test" />
+          </div>
+        </div>
+
+        <div class="champ login-field">
+          <label for="mot-de-passe-connexion" data-i18n="mot_de_passe">Mot de passe</label>
+          <div class="login-input-wrap">
+            <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input id="mot-de-passe-connexion" class="has-toggle" name="mot_de_passe" type="password" required autocomplete="current-password" placeholder="••••••••" />
+            <button type="button" id="toggle-mdp-moderne" class="login-eye-btn" title="Afficher ou masquer le mot de passe" aria-label="Afficher ou masquer le mot de passe">
+              <svg id="icone-oeil-ouvert" class="icone-mdp-moderne" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="icone-oeil-ferme" class="icone-mdp-moderne hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.58 5.08A10.1 10.1 0 0 1 12 5c6 0 9.5 7 9.5 7a14.8 14.8 0 0 1-3.1 4.18"></path>
+                <path d="M6.61 6.61A13.5 13.5 0 0 0 2.5 12s3.5 7 9.5 7a9.7 9.7 0 0 0 5.39-1.61"></path>
+                <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24"></path>
+                <line x1="3" y1="3" x2="21" y2="21"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="erreur-connexion" class="message-erreur login-error hidden" role="alert"></p>
+
+        <button type="submit" id="bouton-connexion" class="bouton primaire pleine-largeur login-submit">
+          <span data-i18n="se_connecter">Se connecter</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="comptes-rapides login-demo">
+        <span class="login-demo-label" data-i18n="comptes_test">Comptes de test :</span>
+        <div class="liste-comptes login-demo-list">
+          <button type="button" class="bouton-lien login-demo-chip puce-compte-test" data-email="admin@institution.test">Admin</button>
+          <button type="button" class="bouton-lien login-demo-chip puce-compte-test" data-email="directeur@institution.test">Directeur</button>
+          <button type="button" class="bouton-lien login-demo-chip puce-compte-test" data-email="responsable@institution.test">Responsable</button>
+          <button type="button" class="bouton-lien login-demo-chip puce-compte-test" data-email="encadreur@institution.test">Encadreur</button>
+          <button type="button" class="bouton-lien login-demo-chip puce-compte-test" data-email="stagiaire@institution.test">Stagiaire</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/javascript/noyau/themes.js"></script>
+  <script src="/javascript/noyau/trads.js"></script>
+  <script src="/javascript/noyau/api.js"></script>
+  <script src="/javascript/noyau/authentification.js"></script>
+  <script src="/javascript/pages/connexion.js"></script>
+  <script src="/javascript/pages/login_oeil.js"></script>
+  <script src="/javascript/noyau/amorcage_pages.js"></script>
+</body>
+</html>

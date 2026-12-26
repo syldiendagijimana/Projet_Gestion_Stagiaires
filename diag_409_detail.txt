@@ -1,0 +1,213 @@
+=== backend/controleurs/services.controleur.js ===
+﻿const { pool } = require('../configuration/base_de_donnees');
+const { envoyerSucces, envoyerErreur } = require('../utilitaires/reponse');
+
+async function lister(req, res, next) {
+  try {
+    const [lignes] = await pool.query(
+      'SELECT * FROM services ORDER BY nom_service ASC, id_service ASC'
+    );
+    return envoyerSucces(res, {
+      message: 'Liste des services récupérée.',
+      donnees: lignes
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function creer(req, res, next) {
+  try {
+    const { code_service, nom_service, description, localisation, responsable_service, statut } = req.body;
+    const [resultat] = await pool.query(
+      `INSERT INTO services (code_service, nom_service, description, localisation, responsable_service, statut)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        code_service,
+        nom_service,
+        description || null,
+        localisation || null,
+        responsable_service || null,
+        statut || 'actif'
+      ]
+    );
+    const [lignes] = await pool.query('SELECT * FROM services WHERE id_service = ? LIMIT 1', [resultat.insertId]);
+    return envoyerSucces(res, {
+      statut: 201,
+      message: 'Service créé avec succès.',
+      donnees: lignes[0] || { id_service: resultat.insertId }
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function modifier(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const champs = ['code_service', 'nom_service', 'description', 'localisation', 'responsable_service', 'statut'];
+    const sets = [];
+    const vals = [];
+    for (const c of champs) {
+      if (Object.prototype.hasOwnProperty.call(req.body, c)) {
+        sets.push(`${c} = ?`);
+        vals.push(req.body[c]);
+      }
+    }
+    if (sets.length > 0) {
+      vals.push(id);
+      await pool.query(`UPDATE services SET ${sets.join(', ')} WHERE id_service = ?`, vals);
+    }
+    const [lignes] = await pool.query('SELECT * FROM services WHERE id_service = ? LIMIT 1', [id]);
+    if (!lignes.length) {
+      return envoyerErreur(res, { statut: 404, code: 'SERVICE_INTROUVABLE', message: 'Service introuvable.' });
+    }
+    return envoyerSucces(res, {
+      message: 'Service mis à jour.',
+      donnees: lignes[0]
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function supprimer(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const [resSql] = await pool.query('DELETE FROM services WHERE id_service = ?', [id]);
+    if (!resSql.affectedRows) {
+      return envoyerErreur(res, { statut: 404, code: 'SERVICE_INTROUVABLE', message: 'Service introuvable.' });
+    }
+    return envoyerSucces(res, {
+      message: 'Service supprimé.'
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+module.exports = {
+  lister,
+  creer,
+  modifier,
+  supprimer
+};
+
+=== backend/modeles/services.modele.js ===
+/**
+ * =====================================================================
+ * Fichier : Backend/modeles/services.modele.js
+ * Rôle    : Requêtes SQL pour la table services.
+ * =====================================================================
+ */
+
+const { executer, uneLigne, plusieursLignes } = require('../configuration/base_de_donnees');
+
+async function parId(id) {
+  return uneLigne(`SELECT * FROM services WHERE id_service = ?`, [id]);
+}
+
+async function parCode(code) {
+  return uneLigne(`SELECT * FROM services WHERE code_service = ?`, [code]);
+}
+
+async function parNom(nom) {
+  return uneLigne(`SELECT * FROM services WHERE nom_service = ?`, [nom]);
+}
+
+async function creer(s) {
+  const r = await executer(
+    `INSERT INTO services (code_service, nom_service, description, localisation, responsable_service, statut)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [s.code_service, s.nom_service, s.description ?? null, s.localisation ?? null, s.responsable_service ?? null, s.statut || 'actif']
+  );
+  return r.insertId;
+}
+
+async function mettreAJour(id, champs) {
+  const autorises = ['code_service', 'nom_service', 'description', 'localisation', 'responsable_service', 'statut'];
+  const sets = [], params = [];
+  for (const c of autorises) {
+    if (champs[c] !== undefined) { sets.push(`${c} = ?`); params.push(champs[c]); }
+  }
+  if (!sets.length) return 0;
+  params.push(id);
+  const r = await executer(`UPDATE services SET ${sets.join(', ')} WHERE id_service = ?`, params);
+  return r.affectedRows;
+}
+
+async function changerStatut(id, statut) {
+  const r = await executer(`UPDATE services SET statut = ? WHERE id_service = ?`, [statut, id]);
+  return r.affectedRows;
+}
+
+async function supprimer(id) {
+  const r = await executer(`DELETE FROM services WHERE id_service = ?`, [id]);
+  return r.affectedRows;
+}
+
+async function lister({ statut, recherche, limite, offset, tri }) {
+  const cond = [], params = [];
+  if (statut) { cond.push('statut = ?'); params.push(statut); }
+  if (recherche) {
+    cond.push('(nom_service LIKE ? OR code_service LIKE ? OR localisation LIKE ?)');
+    const like = `%${recherche}%`;
+    params.push(like, like, like);
+  }
+  const where = cond.length ? `WHERE ${cond.join(' AND ')}` : '';
+  params.push(limite, offset);
+  return plusieursLignes(
+    `SELECT * FROM services ${where} ORDER BY ${tri} LIMIT ? OFFSET ?`,
+    params
+  );
+}
+
+async function compter({ statut, recherche }) {
+  const cond = [], params = [];
+  if (statut) { cond.push('statut = ?'); params.push(statut); }
+  if (recherche) {
+    cond.push('(nom_service LIKE ? OR code_service LIKE ?)');
+    const like = `%${recherche}%`;
+    params.push(like, like);
+  }
+  const where = cond.length ? `WHERE ${cond.join(' AND ')}` : '';
+  const r = await uneLigne(`SELECT COUNT(*) AS total FROM services ${where}`, params);
+  return r?.total || 0;
+}
+
+/**
+ * Compte les stagiaires affectés (via affectations validees).
+ */
+async function compterStagiaires(id) {
+  const r = await uneLigne(
+    `SELECT COUNT(DISTINCT id_stagiaire) AS total
+       FROM affectations WHERE id_service = ? AND statut = 'validee'`,
+    [id]
+  );
+  return r?.total || 0;
+}
+
+/**
+ * Liste les encadreurs associés à un service (via affectations validees).
+ */
+async function encadreursDuService(id) {
+  return plusieursLignes(
+    `SELECT DISTINCT u.id_utilisateur, u.nom, u.prenom, u.email
+       FROM affectations a
+       JOIN utilisateurs u ON u.id_utilisateur = a.id_encadreur
+      WHERE a.id_service = ? AND a.statut = 'validee'`,
+    [id]
+  );
+}
+
+module.exports = {
+  parId, parCode, parNom, creer, mettreAJour, changerStatut,
+  supprimer, lister, compter, compterStagiaires, encadreursDuService,
+};
+=== Matches 409/DUP dans backend\controleurs\utilisateurs.controleur.js ===
+  L142: statut: 409,
+  L210: statut: 409,
+=== Matches 409/DUP dans backend\intergiciels\erreurs.intergiciel.js ===
+  L22: if (err.code === 'ER_DUP_ENTRY') {
+  L23: statut = 409;
+  L31: statut = 409;

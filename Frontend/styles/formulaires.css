@@ -1,0 +1,74 @@
+﻿.formulaire .champ {
+  margin-bottom: 14px;
+}
+
+.champ label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.champ input,
+.champ select,
+.champ textarea,
+.champ-recherche {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.champ-recherche {
+  width: 220px;
+}
+
+.formulaire-inline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.formulaire-inline input,
+.formulaire-inline select {
+  padding: 7px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  background: var(--surface);
+}
+
+.comptes-rapides {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bordure);
+  font-size: 0.8rem;
+  color: var(--texte-secondaire);
+}
+
+.liste-comptes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bouton-lien {
+  background: var(--surface-alt);
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--texte);
+}
+
+.bouton-lien:hover {
+  border-color: var(--primaire);
+  color: var(--primaire);
+}

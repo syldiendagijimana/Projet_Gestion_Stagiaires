@@ -1,0 +1,114 @@
+﻿:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --texte: #0f172a;
+  --texte-secondaire: #475569;
+  --bordure: #e2e8f0;
+  --primaire: #1d4ed8;
+  --primaire-hover: #1e40af;
+  --succes: #15803d;
+  --succes-bg: #dcfce7;
+  --erreur: #b91c1c;
+  --erreur-bg: #fee2e2;
+  --rayon: 10px;
+  --ombre: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.bouton {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bouton.primaire {
+  background: var(--primaire);
+  color: #fff;
+}
+
+.bouton.primaire:hover {
+  background: var(--primaire-hover);
+}
+
+.bouton.secondaire {
+  background: #f1f5f9;
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+.bouton.contour {
+  background: var(--surface);
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+.bouton.petit {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  margin-right: 6px;
+}
+
+.pleine-largeur {
+  width: 100%;
+}
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 18px;
+  box-shadow: var(--ombre);
+  margin-bottom: 20px;
+}
+
+.carte h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.carte-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.alerte {
+  margin: 14px 24px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.message-erreur {
+  background: var(--erreur-bg);
+  color: var(--erreur);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,258 @@
+.ecran-connexion {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.carte-connexion {
+  width: 100%;
+  max-width: 430px;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: var(--ombre);
+}
+
+.entete-connexion h1 {
+  margin: 10px 0 6px;
+  font-size: 1.5rem;
+}
+
+.entete-connexion p {
+  margin: 0 0 20px;
+  color: var(--texte-secondaire);
+  font-size: 0.92rem;
+}
+
+.badge-app {
+  display: inline-block;
+  background: #eff6ff;
+  color: var(--primaire);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.barre-laterale {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 14px;
+}
+
+.marque {
+  padding: 6px 10px 16px;
+  border-bottom: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.etiquette-role {
+  font-size: 0.75rem;
+  color: var(--primaire);
+  background: #eff6ff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.menu-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+  overflow-y: auto;
+}
+
+.bouton-nav {
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--texte-secondaire);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.bouton-nav:hover {
+  background: var(--surface-alt);
+  color: var(--texte);
+}
+
+.bouton-nav.actif {
+  background: #eff6ff;
+  color: var(--primaire);
+  font-weight: 600;
+}
+
+.pied-sidebar {
+  border-top: 1px solid var(--bordure);
+  padding-top: 12px;
+}
+
+.infos-utilisateur {
+  font-size: 0.82rem;
+  color: var(--texte-secondaire);
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.zone-principale {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.barre-superieure {
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.barre-superieure h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.sous-titre {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--texte-secondaire);
+}
+
+.actions-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pastille {
+  background: var(--primaire);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.contenu-principal {
+  padding: 24px;
+}
+
+.modale-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modale {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+
+.modale-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.modale-entete h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.bouton-icone {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--texte-secondaire);
+}
+
+.modale-corps {
+  padding: 18px;
+}
+
+#menu-navigation a,
+#menu-navigation button,
+.menu-navigation a,
+.menu-navigation button,
+.bouton-nav,
+.bouton-nav:hover,
+.bouton-nav:focus,
+.bouton-nav.actif {
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+/* Menu latéral aligné en haut, juste sous l'en-tête */
+.barre-laterale {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.menu-navigation {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex: 1 1 auto;
+  margin-top: 12px !important;
+  margin-bottom: auto !important;
+  padding-top: 0 !important;
+}
+
+.pied-sidebar {
+  margin-top: auto;
+}
+
+.groupe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-statut {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--primaire-doux);
+  color: var(--primaire);
+}

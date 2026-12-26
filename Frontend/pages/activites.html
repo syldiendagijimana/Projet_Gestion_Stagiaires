@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion-Stagiaires — activites</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="stylesheet" href="/styles/mise_en_page.css" />
+  <link rel="stylesheet" href="/styles/tableaux.css" />
+  <link rel="stylesheet" href="/styles/formulaires.css" />
+  <link rel="stylesheet" href="/styles/tableau_de_bord.css" />
+  <link rel="stylesheet" href="/styles/themes.css" />
+  <link rel="stylesheet" href="/styles/adaptatif.css" />
+  <link rel="stylesheet" href="/styles/demande.css" />
+  <link rel="stylesheet" href="/styles/theme_dynamique.css" />
+  <link rel="stylesheet" href="/styles/fixe_navigation.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <aside class="barre-laterale">
+      
+      <nav id="menu-navigation" class="menu-navigation"></nav>
+      <div class="pied-sidebar">
+        <div id="infos-utilisateur" class="infos-utilisateur"></div>
+        <button type="button" id="bouton-deconnexion" class="bouton secondaire pleine-largeur" data-i18n="deconnexion">
+          <i class="fas fa-right-from-bracket"></i> <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="zone-principale">
+      <header class="barre-superieure">
+        <div class="dm-entete-gauche">
+          <div class="dm-entete-icone"><i class="fas fa-list-check"></i></div>
+          <div>
+            <h2 id="titre-page" data-i18n="activites">activites</h2>
+            <p id="sous-titre-page" class="sous-titre">Journal des activités journalières, rapports et suivi d'avancement</p>
+          </div>
+        </div>
+        <div class="actions-header">
+          <input id="recherche-globale" type="search" class="champ-recherche" data-i18n-placeholder="rechercher" placeholder="Rechercher..." />
+          <button type="button" id="bouton-langue" class="bouton contour">FR</button>
+          <button type="button" id="bouton-couleur" class="bouton contour" title="Couleur suivante"><i class="fas fa-palette"></i></button>
+          <button type="button" id="bouton-theme" class="bouton contour" aria-label="Mode"><i class="fas fa-moon"></i></button>
+          <button type="button" id="bouton-notifications" class="bouton contour">
+            <i class="fas fa-bell"></i> <span data-i18n="notifications">Notifications</span> <span id="compteur-notifications" class="pastille">0</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="bandeau-alerte" class="alerte hidden"></div>
+      <main id="contenu-principal" class="contenu-principal"></main>
+    </div>
+  </div>
+
+  <div id="modale-backdrop" class="modale-backdrop hidden">
+    <div class="modale">
+      <div class="modale-entete">
+        <h3 id="modale-titre">Formulaire</h3>
+        <button type="button" id="modale-fermer" class="bouton-icone" aria-label="Fermer">&times;</button>
+      </div>
+      <div id="modale-corps" class="modale-corps"></div>
+    </div>
+  </div>
+
+  <script src="/javascript/utilitaires/traductions.js"></script>
+  <script src="/javascript/utilitaires/formatage.js"></script>
+  <script src="/javascript/utilitaires/validation.js"></script>
+  <script src="/javascript/utilitaires/exportation.js"></script>
+  <script src="/javascript/noyau/themes.js"></script>
+  <script src="/javascript/noyau/trads.js"></script>
+  <script src="/javascript/noyau/api.js"></script>
+  <script src="/javascript/noyau/authentification.js"></script>
+  <script src="/javascript/noyau/permissions.js"></script>
+  <script src="/javascript/noyau/notifications.js"></script>
+  <script src="/javascript/composants/alertes.js"></script>
+  <script src="/javascript/composants/fenetre_modale.js"></script>
+  <script src="/javascript/composants/formulaires.js"></script>
+  <script src="/javascript/composants/tableau.js"></script>
+  <script src="/javascript/composants/barre_laterale.js"></script>
+  <script src="/javascript/composants/barre_superieure.js"></script>
+  <script src="/javascript/pages/activites.js"></script>
+  <script src="/javascript/noyau/page_hote.js"></script>
+  <script src="/javascript/pages/activites_demarrage.js"></script>
+</body>
+</html>

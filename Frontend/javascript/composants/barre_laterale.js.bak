@@ -1,0 +1,84 @@
+﻿const BarreLaterale = (() => {
+  const ICONES = {
+    tableau_de_bord: 'fa-chart-pie',
+    utilisateurs: 'fa-users-gear',
+    demandes_stage: 'fa-file-signature',
+    documents: 'fa-folder-open',
+    services: 'fa-building',
+    stages: 'fa-briefcase',
+    affectations: 'fa-user-check',
+    mouvements: 'fa-arrows-rotate',
+    activites: 'fa-list-check',
+    presences: 'fa-calendar-check',
+    evaluations: 'fa-star-half-stroke',
+    notifications: 'fa-bell',
+    historique: 'fa-clock-rotate-left',
+    parametres: 'fa-sliders',
+    mon_profil: 'fa-id-badge',
+    inscription: 'fa-user-plus'
+  };
+
+  function attacherDeconnexion() {
+    const btnDeconnexion = document.getElementById('bouton-deconnexion');
+    if (!btnDeconnexion || btnDeconnexion.dataset.lieDeconnexion === '1') return;
+    btnDeconnexion.dataset.lieDeconnexion = '1';
+
+    btnDeconnexion.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      try {
+        if (typeof AuthService !== 'undefined' && typeof AuthService.deconnecter === 'function') {
+          AuthService.deconnecter();
+        } else if (typeof ApiClient !== 'undefined' && typeof ApiClient.definirJeton === 'function') {
+          ApiClient.definirJeton(null);
+          localStorage.removeItem('bbs_utilisateur');
+        }
+      } catch (_) {}
+      window.location.href = '/pages/login.html';
+    });
+  }
+
+  function rendre(routes, routeCourante, onSelectRoute) {
+    const nav = document.getElementById('menu-navigation');
+    const roleEl = document.getElementById('role-utilisateur');
+    const userEl = document.getElementById('infos-utilisateur');
+    const user = typeof AuthService !== 'undefined' ? AuthService.obtenirUtilisateur() : null;
+
+    attacherDeconnexion();
+
+    if (roleEl && user) roleEl.textContent = user.role;
+    if (userEl && user) userEl.textContent = `${user.prenom || ''} ${user.nom || ''} (${user.email || ''})`.trim();
+    if (!nav) return;
+
+    const ordre = Array.isArray(Permissions?.ORDRE_MENUS) ? Permissions.ORDRE_MENUS : [];
+    const visibles = (Array.isArray(routes) ? routes : [])
+      .filter((r) => Permissions.peutAccederPage(r.id))
+      .sort((a, b) => {
+        const ia = ordre.indexOf(a.id);
+        const ib = ordre.indexOf(b.id);
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      });
+
+    nav.innerHTML = visibles.map((r) => {
+      const icone = ICONES[r.id] || 'fa-circle-dot';
+      const libelle = (typeof Trads !== 'undefined' && typeof Trads.t === 'function')
+        ? Trads.t(r.cle)
+        : (r.titre || r.id);
+      return `
+        <button type="button" class="bouton-nav ${r.id === routeCourante ? 'actif' : ''}" data-route="${Formatage.echapper(r.id)}">
+          <i class="fas ${Formatage.echapper(icone)}" aria-hidden="true"></i>
+          <span>${Formatage.echapper(libelle)}</span>
+        </button>
+      `;
+    }).join('');
+
+    nav.onclick = (e) => {
+      const btn = e.target.closest('[data-route]');
+      if (btn && typeof onSelectRoute === 'function') {
+        onSelectRoute(btn.dataset.route);
+      }
+    };
+  }
+
+  return { rendre };
+})();
+

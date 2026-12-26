@@ -1,0 +1,53 @@
+=== backend\controleurs\services.controleur.js (94 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\modeles\services.modele.js (110 lignes) ===
+  L3: * Fichier : Backend/modeles/services.modele.js
+=== backend\routes\services.routes.js (40 lignes) ===
+  L3: const servicesControleur = require('../controleurs/services.controleur');
+  L36: routeur.post('/', autoriserRoles('admin'), validerCreationService, validerRequete, servicesControleur.creer);
+  L37: routeur.put('/:id', autoriserRoles('admin'), validerModificationService, validerRequete, servicesControleur.modifier);
+=== backend\services\activites.service.js (1 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\services\affectations.service.js (440 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\services\authentification.service.js (373 lignes) ===
+  L82: throw creerErreur('Un compte existe déjà avec cette adresse email.', 409, 'EMAIL_DEJA_UTILISE');
+=== backend\services\demandes_stage.service.js (430 lignes) ===
+  L152: throw creerErreur('La date de fin souhaitée doit être postérieure ou égale à la date de début.', 400, 'DATES_INCOHERENTES');
+=== backend\services\historique.service.js (1 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\services\mouvements.service.js (437 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\services\notifications.service.js (1 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\services\presences.service.js (1 lignes) ===
+  (Aucune ligne 409/doublon explicite)
+=== backend\services\stages.service.js (372 lignes) ===
+  L51: throw creerErreur('La date de fin prévue doit être postérieure ou égale à la date de début.', 400, 'DATES_INCOHERENTES');
+  L78: `Un stage (${existantExplicite.reference_stage}) existe déjà pour cette demande.`,
+  L79: 409,
+  L187: `Un stage (${existant.reference_stage}) existe déjà pour cette demande.`,
+  L188: 409,
+  L196: throw creerErreur('La date de fin prévue doit être postérieure ou égale à la date de début.', 400, 'DATES_INCOHERENTES');
+  L282: throw creerErreur('La date de fin prévue doit être postérieure ou égale à la date de début.', 400, 'DATES_INCOHERENTES');
+=== Frontend/javascript/pages/services.js (994 lignes) ===
+  L438: .srv-champ input, .srv-champ select, .srv-champ textarea {
+  L555: <input type="text" id="srv-m-code" name="code_service" placeholder="Ex: ADM" required />
+  L559: <input type="text" id="srv-m-nom" name="nom_service" placeholder="Ex: Administration" required />
+  L563: <input type="text" id="srv-m-localisation" name="localisation" placeholder="Ex: Bâtiment A" />
+  L571: <input type="text" id="srv-m-resp-saisi" name="responsable_saisi" placeholder="${echap(tSrv('srv_saisir_responsable', 'Ou saisir un responsable (Ex: M. NDAYISHIMIYE)'))}" style="margin-top:6px;" />
+  L583: <label><input type="radio" name="statut" value="actif" checked /> ${echap(tSrv('srv_actif', 'Actif'))}</label>
+  L584: <label><input type="radio" name="statut" value="inactif" /> ${echap(tSrv('srv_inactif', 'Inactif'))}</label>
+  L626: await ApiClient.requete('/services', {
+  L627: methode: 'POST',
+  L694: <input type="text" name="code_service" value="${echap(service.code_service)}" required />
+  L698: <input type="text" name="nom_service" value="${echap(service.nom_service)}" required />
+  L702: <input type="text" name="localisation" value="${echap(service.localisation || '')}" />
+  L706: <input type="text" name="responsable_service" value="${echap(service.responsable_service || '')}" />
+  L715: <label><input type="radio" name="statut" value="actif" ${!estInactif ? 'checked' : ''} /> ${echap(tSrv('srv_actif', 'Actif'))}</label>
+  L716: <label><input type="radio" name="statut" value="inactif" ${estInactif ? 'checked' : ''} /> ${echap(tSrv('srv_inactif', 'Inactif'))}</label>
+  L730: await ApiClient.requete(`/services/${service.id_service}`, {
+  L731: methode: 'PUT',
+  L754: await ApiClient.requete(`/services/${service.id_service}`, { methode: 'DELETE' });
+  L870: const rep = await ApiClient.requete('/services').catch(() => []);
+  L881: const rep = await ApiClient.requete('/services').catch(() => []);

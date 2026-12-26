@@ -1,0 +1,68 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface-alt);
+  font-weight: 600;
+  color: var(--texte-secondaire);
+}
+/* === LISTE VERTICALE SANS PAGINATION UTILISATEURS === */
+body[data-page="utilisateurs"] .pagination,
+body[data-page="utilisateurs"] .pagination-utilisateurs,
+body[data-page="utilisateurs"] [class*="pagination"] {
+  display: none !important;
+}
+
+body[data-page="utilisateurs"] .table-responsive,
+body[data-page="utilisateurs"] .conteneur-tableau,
+body[data-page="utilisateurs"] .liste-utilisateurs-scroll,
+body[data-page="utilisateurs"] [data-scroll-liste-utilisateurs="true"] {
+  max-height: 460px;
+  max-width: 100%;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  scrollbar-gutter: stable;
+}
+
+body[data-page="utilisateurs"] .table-responsive table,
+body[data-page="utilisateurs"] .conteneur-tableau table,
+body[data-page="utilisateurs"] [data-scroll-liste-utilisateurs="true"] table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto;
+}
+
+body[data-page="utilisateurs"] .table-responsive thead th,
+body[data-page="utilisateurs"] .conteneur-tableau thead th,
+body[data-page="utilisateurs"] [data-scroll-liste-utilisateurs="true"] thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+/* === FIN LISTE VERTICALE SANS PAGINATION UTILISATEURS === */
+/* === SUPPRESSION DEFINITIVE PAGINATION UTILISATEURS === */
+body[data-page="utilisateurs"] .pagination,
+body[data-page="utilisateurs"] .pagination-utilisateurs,
+body[data-page="utilisateurs"] .zone-pagination,
+body[data-page="utilisateurs"] .pied-tableau .pagination,
+body[data-page="utilisateurs"] [class*="pagination"],
+.page-utilisateurs .pagination,
+.page-utilisateurs [class*="pagination"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+/* === FIN SUPPRESSION DEFINITIVE PAGINATION UTILISATEURS === */

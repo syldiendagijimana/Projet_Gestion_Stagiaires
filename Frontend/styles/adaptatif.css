@@ -1,0 +1,13 @@
+﻿@media (max-width: 820px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .barre-laterale {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--bordure);
+  }
+  .champ-recherche {
+    width: 100%;
+  }
+}
