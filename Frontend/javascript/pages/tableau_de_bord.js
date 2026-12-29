@@ -1,4 +1,4 @@
-// Tableau de bord complet - Aligné sur Backend/routes/statistiques.routes.js et Backend/application.js
+﻿// Tableau de bord complet - Aligné sur Backend/routes/statistiques.routes.js et Backend/application.js
 const PageTableauDeBord = (() => {
   const MOIS = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
 
@@ -673,7 +673,7 @@ const modulesUniques = modulesAutorises.filter((m) => {
     Array.from(conteneur.querySelectorAll(".tdb-ui-warn")).forEach((el, idx) => { if (idx > 0) el.remove(); });
     conteneur.innerHTML = [
       '<div class="tdb-ui-page">',
-      `<div class="tdb-ui-hero"><div class="tdb-ui-hero-left"><div class="tdb-ui-hero-badge-ico"><i class="fas fa-landmark"></i></div><div><h1>Tableau de bord</h1><p>De Gestion Des Mouvements des Stagiaires Au Sein d'une Institution.</p></div></div><div class="tdb-ui-date-box"><i class="fas fa-calendar-days"></i><div><div class="tdb-ui-date-sub">Aujourd'hui</div><div class="tdb-ui-date-val">${echap(dateAujourdhuiStr())}</div></div></div></div>`,
+      `<div class="tdb-ui-hero"><div class="tdb-ui-hero-left"><div class="tdb-ui-hero-badge-ico"><i class="fas fa-landmark"></i></div><div><h1>Tableau de bord</h1><p>De Gestion Des Mouvements des Stagiaires Au Sein De GLOBAL TECHNOLOGY.</p></div></div><div class="tdb-ui-date-box"><i class="fas fa-calendar-days"></i><div><div class="tdb-ui-date-sub">Aujourd'hui</div><div class="tdb-ui-date-val">${echap(dateAujourdhuiStr())}</div></div></div></div>`,
       warnHtml,
       `<div class="tdb-ui-kpis">${kpisHtml}</div>`,
       '<div class="tdb-ui-grid-2">',
@@ -1205,9 +1205,9 @@ if (typeof window !== "undefined") {
 
 // --- Maintenir le titre principal dans la zone principale ---
 if (typeof window !== "undefined") {
-  const TITRE_ZONE_PRINCIPALE_FR = "Tableau de bord De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.";
-  const TITRE_ZONE_PRINCIPALE_EN = "Internship Movements Management Dashboard Within an Institution.";
-  const TITRE_ZONE_PRINCIPALE_SW = "Dashibodi ya Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo ya Vitendo Ndani ya Taasisi.";
+  const TITRE_ZONE_PRINCIPALE_FR = "Tableau de bord De Gestion Des Mouvements Des Stagiaires Au Sein De GLOBAL TECHNOLOGY.";
+  const TITRE_ZONE_PRINCIPALE_EN = "Internship Movements Management Dashboard Within GLOBAL TECHNOLOGY.";
+  const TITRE_ZONE_PRINCIPALE_SW = "Dashibodi ya Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo ya Vitendo Katika GLOBAL TECHNOLOGY.";
 
   const lireLangueZone = () => {
     const raw = String(
@@ -1296,16 +1296,16 @@ if (typeof window !== "undefined") {
 // --- Suppression définitive du bandeau zone principale + traduction titre barre supérieure (FR/EN/SW) ---
 if (typeof window !== "undefined") {
   const TITRES_TOPBAR_MOUVEMENTS = {
-    fr: "Tableau de bord De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.",
-    en: "Internship Movements Management Dashboard Within an Institution.",
-    sw: "Dashibodi ya Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo ya Vitendo Ndani ya Taasisi."
+    fr: "Tableau de bord De Gestion Des Mouvements Des Stagiaires Au Sein De GLOBAL TECHNOLOGY.",
+    en: "Internship Movements Management Dashboard Within GLOBAL TECHNOLOGY.",
+    sw: "Dashibodi ya Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo ya Vitendo Katika GLOBAL TECHNOLOGY."
   };
 
   const VARIANTES_TITRE_MOUVEMENTS = new Set([
-    "Tableau de bord De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.",
-    "Tableau de bord De Gestion Des Mouvements des Stagiaires Au Sein d'une institution.",
-    "Internship Movements Management Dashboard Within an Institution.",
-    "Dashibodi ya Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo ya Vitendo Ndani ya Taasisi."
+    "Tableau de bord De Gestion Des Mouvements Des Stagiaires Au Sein De GLOBAL TECHNOLOGY.",
+    "Tableau de bord De Gestion Des Mouvements des Stagiaires Au Sein De GLOBAL TECHNOLOGY.",
+    "Internship Movements Management Dashboard Within GLOBAL TECHNOLOGY.",
+    "Dashibodi ya Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo ya Vitendo Katika GLOBAL TECHNOLOGY."
   ]);
 
   const lireLangueTopbar = () => {

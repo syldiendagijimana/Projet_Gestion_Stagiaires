@@ -1,4 +1,4 @@
-const GenerateurDocuments = (() => {
+﻿const GenerateurDocuments = (() => {
   function lireDonneesDemande(donneesExtra = {}) {
     const val = (id, fallback = '') => {
       const el = document.getElementById(id);
@@ -17,7 +17,7 @@ const sexe = val('p-sexe', donneesExtra.sexe || 'F');
     const adresse = val('p-adresse', donneesExtra.adresse || 'Quartier Asiatique, Av. de l’Université');
     const ville = val('p-ville', donneesExtra.ville || 'Bujumbura');
 
-    const institution = val('a-institution', donneesExtra.etablissement || 'Université du Burundi');
+    const institution = val('a-institution', donneesExtra.etablissement || 'Université du Lac Tanganyika');
     const faculte = val('a-faculte', donneesExtra.faculte || 'Faculté des Sciences');
     const departement = val('a-departement', donneesExtra.departement || 'Département d’Informatique');
     const filiere = val('a-filiere', donneesExtra.filiere || 'Génie Logiciel');
@@ -34,7 +34,7 @@ const sexe = val('p-sexe', donneesExtra.sexe || 'F');
     const dateDebut = val('s-date-debut', donneesExtra.date_debut_souhaitee || new Date().toISOString().slice(0, 10));
     const dateFin = val('s-date-fin', donneesExtra.date_fin_souhaitee || new Date().toISOString().slice(0, 10));
     const objectifs = val('s-objectifs', donneesExtra.objectifs || 'Acquérir une expérience pratique, maîtriser les procédures et contribuer aux projets du service.');
-    const motivation = val('s-motivation', donneesExtra.objet_demande || 'Mettre mes acquis académiques au service de l’institution dans un cadre professionnel rigoureux.');
+    const motivation = val('s-motivation', donneesExtra.objet_demande || 'Mettre mes acquis académiques au service de GLOBAL TECHNOLOGY dans un cadre professionnel rigoureux.');
 
     const dateJour = new Date().toISOString().slice(0, 10);
     const nomComplet = nomCompletExtra || `${prenom} ${nom}`.trim();
@@ -56,7 +56,7 @@ const sexe = val('p-sexe', donneesExtra.sexe || 'F');
 
   function enteteLettre(d, objet) {
   return [
-    `${d.institution} — ${d.serviceNom || "Direction Générale"}`,
+    `${d.institution} — ${d.serviceNom || "Direction de GLOBAL TECHNOLOGY"}`,
     `Adresse : ${d.adresse || "-"}, ${d.ville || "Bujumbura, Burundi"}`,
     `Référence : ${d.reference_demande || d.reference || "REF-STAGE"}`,
     objet ? `Objet : ${objet}` : ""
@@ -91,11 +91,11 @@ const MODELES = [
       "",
       "Monsieur le Directeur,",
       "",
-      "J'ai l'honneur de venir très respectueusement auprès de votre haute autorité solliciter une place de stage au sein de votre institution.",
+      "J'ai l'honneur de venir très respectueusement auprès de votre haute autorité solliciter une place de stage au sein de GLOBAL TECHNOLOGY.",
       "",
       `En effet, je suis ${d.titreEtudiant.toLowerCase()} en ${d.filiere || d.domaine} à ${d.institution}. Dans le cadre de ma formation académique, je suis appelé(e) à effectuer un stage professionnel afin de compléter mes connaissances théoriques par une expérience pratique dans le monde professionnel.`,
       "",
-      `C'est dans cette perspective que je sollicite votre bienveillance pour m'accorder la possibilité d'effectuer un stage d'une durée de ${d.duree || "[durée]"}, à partir du ${d.dateDebut} jusqu'au ${d.dateFin}, au sein de votre institution.`,
+      `C'est dans cette perspective que je sollicite votre bienveillance pour m'accorder la possibilité d'effectuer un stage d'une durée de ${d.duree || "[durée]"}, à partir du ${d.dateDebut} jusqu'au ${d.dateFin}, au sein de GLOBAL TECHNOLOGY.`,
       "",
       "Je reste disponible pour fournir tout document complémentaire nécessaire à l'étude de mon dossier.",
       "",
@@ -119,7 +119,7 @@ const MODELES = [
       "",
       "Monsieur/Madame,",
       "",
-      "Après examen de votre dossier de demande de stage introduit auprès de notre institution, nous avons constaté que certains documents ou renseignements nécessaires à son traitement sont manquants.",
+      "Après examen de votre dossier de demande de stage introduit auprès de GLOBAL TECHNOLOGY, nous avons constaté que certains documents ou renseignements nécessaires à son traitement sont manquants.",
       "",
       "À cet effet, nous vous prions de bien vouloir compléter votre dossier en fournissant les éléments suivants :",
       `1. ${d.complement_1 || d.observation || "[Document ou renseignement manquant 1]"} ;`,
@@ -150,12 +150,12 @@ const MODELES = [
       "",
       "Monsieur/Madame,",
       "",
-      `Nous accusons réception de votre lettre de demande de stage datée du ${d.date_demande || d.dateJour}, reçue au sein de notre institution le ${d.date_reception || d.dateJour}.`,
+      `Nous accusons réception de votre lettre de demande de stage datée du ${d.date_demande || d.dateJour}, reçue au sein de GLOBAL TECHNOLOGY le ${d.date_reception || d.dateJour}.`,
       "",
-      `Votre dossier a été enregistré sous la référence ${d.reference_demande || d.reference || "[référence]"} et sera soumis à un examen administratif conformément aux procédures en vigueur au sein de notre institution.`,
+      `Votre dossier a été enregistré sous la référence ${d.reference_demande || d.reference || "[référence]"} et sera soumis à un examen administratif conformément aux procédures en vigueur au sein de GLOBAL TECHNOLOGY.`,
       "",
       "Nous vous informerons de la suite réservée à votre demande après examen de votre dossier.",
-      "Nous vous remercions de l'intérêt que vous portez à notre institution.",
+      "Nous vous remercions de l'intérêt que vous portez à GLOBAL TECHNOLOGY.",
       "",
       "Veuillez agréer, Monsieur/Madame, l'expression de nos salutations distinguées.",
       "",
@@ -180,7 +180,7 @@ const MODELES = [
       "",
       `Après examen du dossier de demande de stage introduit par Monsieur/Madame ${d.nomComplet}, étudiant(e) en ${d.filiere || d.domaine} à ${d.faculte || d.institution}, nous avons procédé à la vérification des documents fournis ainsi qu'à l'analyse de sa demande.`,
       "",
-      "Au regard des éléments présentés et de la conformité du dossier aux exigences administratives, nous émettons un avis favorable à sa demande de stage au sein de notre institution.",
+      "Au regard des éléments présentés et de la conformité du dossier aux exigences administratives, nous émettons un avis favorable à sa demande de stage au sein de GLOBAL TECHNOLOGY.",
       "",
       "Nous soumettons ce dossier à votre haute appréciation pour décision finale concernant son acceptation et les éventuelles modalités d'affectation.",
       "",
@@ -225,7 +225,7 @@ const MODELES = [
     docTarget: "lettre",
     construire: (d) => [
       `${d.institution}`,
-      "Direction générale",
+      "Direction de GLOBAL TECHNOLOGY",
       "",
       "À",
       `Monsieur/Madame ${d.nomComplet}`,
@@ -235,9 +235,9 @@ const MODELES = [
       "",
       "Monsieur/Madame,",
       "",
-      "Nous avons le plaisir de vous informer que, suite à l'examen de votre dossier de demande de stage, votre demande a reçu un avis favorable et a été approuvée par la Direction de notre institution.",
+      "Nous avons le plaisir de vous informer que, suite à l'examen de votre dossier de demande de stage, votre demande a reçu un avis favorable et a été approuvée par la Direction de GLOBAL TECHNOLOGY.",
       "",
-      "Par conséquent, nous vous confirmons l'acceptation de votre demande pour effectuer un stage professionnel au sein de notre institution, sous réserve de la formalisation de votre affectation.",
+      "Par conséquent, nous vous confirmons l'acceptation de votre demande pour effectuer un stage professionnel au sein de GLOBAL TECHNOLOGY, sous réserve de la formalisation de votre affectation.",
       "",
       "Les modalités pratiques relatives à votre service d'accueil, à votre encadreur ainsi qu'à la période effective de stage vous seront communiquées ultérieurement.",
       "",
@@ -254,7 +254,7 @@ const MODELES = [
     docTarget: "lettre",
     construire: (d) => [
       `${d.institution}`,
-      "Direction générale",
+      "Direction de GLOBAL TECHNOLOGY",
       "",
       "À",
       `Monsieur/Madame ${d.nomComplet}`,
@@ -264,7 +264,7 @@ const MODELES = [
       "",
       "Monsieur/Madame,",
       "",
-      `Nous accusons réception de votre demande de stage introduite auprès de notre institution en date du ${d.date_demande || d.dateJour}.`,
+      `Nous accusons réception de votre demande de stage introduite auprès de GLOBAL TECHNOLOGY en date du ${d.date_demande || d.dateJour}.`,
       "",
       "Après examen attentif de votre dossier et considérant les éléments administratifs et organisationnels relatifs à l'accueil des stagiaires, nous avons le regret de vous informer que votre demande n'a pas reçu une suite favorable.",
       "",
@@ -272,7 +272,7 @@ const MODELES = [
       "",
       `${d.motif_refus || d.observation || "[Motif détaillé du refus]"}.`,
       "",
-      "Nous vous remercions néanmoins de l'intérêt que vous avez manifesté à l'égard de notre institution et vous encourageons à poursuivre vos démarches auprès d'autres structures susceptibles de répondre à vos attentes.",
+      "Nous vous remercions néanmoins de l'intérêt que vous avez manifesté à l'égard de GLOBAL TECHNOLOGY et vous encourageons à poursuivre vos démarches auprès d'autres structures susceptibles de répondre à vos attentes.",
       "",
       "Veuillez agréer, Monsieur/Madame, l'expression de nos salutations distinguées.",
       "",
@@ -285,13 +285,13 @@ const MODELES = [
     docTarget: "lettre",
     construire: (d) => [
       `${d.institution}`,
-      "Direction générale",
+      "Direction de GLOBAL TECHNOLOGY",
       "Objet : Notification d'affectation de stage",
       `Référence : ${d.reference_affectation || d.reference_demande || "[Référence de l'affectation]"}`,
       "À",
       `Monsieur/Madame ${d.nomComplet}`,
       "Monsieur/Madame,",
-      "Dans le cadre de votre demande de stage approuvée par notre institution, nous avons le plaisir de vous informer de votre affectation au sein du service suivant :",
+      "Dans le cadre de votre demande de stage approuvée par GLOBAL TECHNOLOGY, nous avons le plaisir de vous informer de votre affectation au sein du service suivant :",
       `- Nom du stagiaire : ${d.nomComplet} ;`,
       `- Service d'affectation : ${d.serviceNom || "[Nom du service]"} ;`,
       `- Encadreur désigné : ${d.encadreur_nom || d.encadreur || "[Nom de l'encadreur]"} ;`,
@@ -300,7 +300,7 @@ const MODELES = [
       `- Durée du stage : ${d.duree || "[Durée]"} ;`,
       `- Objectifs du stage : ${d.objectifs || "[Objectifs]"}.`,
       "Vous êtes invité(e) à vous présenter auprès du responsable du service concerné à la date indiquée afin de prendre connaissance des modalités de déroulement de votre stage.",
-      "Nous vous souhaitons un excellent séjour professionnel au sein de notre institution.",
+      "Nous vous souhaitons un excellent séjour professionnel au sein de GLOBAL TECHNOLOGY.",
       "",
       piedLettre(d, "Le Directeur", "Nom, signature et cachet")
     ].join("\n")
@@ -320,7 +320,7 @@ const MODELES = [
       "",
       "Monsieur/Madame,",
       "",
-      `Nous vous informons que votre période de stage au sein de notre institution, effectuée du ${d.dateDebut || "[date de début]"} au ${d.dateFin || "[date de fin]"}, arrive à son terme.`,
+      `Nous vous informons que votre période de stage au sein de GLOBAL TECHNOLOGY, effectuée du ${d.dateDebut || "[date de début]"} au ${d.dateFin || "[date de fin]"}, arrive à son terme.`,
       "",
       `Durant cette période, vous avez été affecté(e) au service ${d.serviceNom || "[nom du service]"}, sous l'encadrement de ${d.encadreur_nom || d.encadreur || "[nom de l'encadreur]"}.`,
       "",
@@ -351,7 +351,7 @@ const MODELES = [
       "",
       "Monsieur le Directeur,",
       "",
-      "J'ai l'honneur de solliciter auprès de votre haute autorité une prolongation de la période de mon stage effectué au sein de votre institution.",
+      "J'ai l'honneur de solliciter auprès de votre haute autorité une prolongation de la période de mon stage effectué au sein de GLOBAL TECHNOLOGY.",
       "",
       `En effet, mon stage initialement prévu du ${d.dateDebut || "[date de début]"} au ${d.dateFin || "[date de fin]"} m'a permis d'acquérir des connaissances pratiques et de développer des compétences professionnelles dans mon domaine de formation.`,
       "",
@@ -370,12 +370,12 @@ const MODELES = [
     docTarget: "lettre",
     construire: (d) => [
       `${d.institution}`,
-      "Direction générale",
+      "Direction de GLOBAL TECHNOLOGY",
       "Objet : Notification de changement d'affectation",
       "À",
       `Monsieur/Madame ${d.nomComplet}`,
       "Monsieur/Madame,",
-      "Dans le cadre du suivi de votre stage au sein de notre institution, nous vous informons qu'une modification de votre affectation a été décidée pour des raisons liées à l'organisation et au bon déroulement des activités.",
+      "Dans le cadre du suivi de votre stage au sein de GLOBAL TECHNOLOGY, nous vous informons qu'une modification de votre affectation a été décidée pour des raisons liées à l'organisation et au bon déroulement des activités.",
       `À compter du ${d.date_effet || d.dateJour}, votre nouvelle affectation sera la suivante :`,
       `- Ancien service : ${d.ancien_service || "[Ancien service]"} ;`,
       `- Nouveau service : ${d.nouveau_service || d.serviceNom || "[Nouveau service]"} ;`,
@@ -394,12 +394,12 @@ const MODELES = [
     docTarget: "lettre",
     construire: (d) => [
       `${d.institution}`,
-      "Direction générale",
+      "Direction de GLOBAL TECHNOLOGY",
       "Objet : Notification de suspension / reprise de stage",
       "À",
       `Monsieur/Madame ${d.nomComplet}`,
       "Monsieur/Madame,",
-      "Nous vous informons par la présente qu'une décision relative à votre situation de stage a été prise par la Direction de notre institution.",
+      "Nous vous informons par la présente qu'une décision relative à votre situation de stage a été prise par la Direction de GLOBAL TECHNOLOGY.",
       `Nature de la décision : ${d.nature_decision || "[Suspension / Reprise]"}.`,
       `- Nom du stagiaire : ${d.nomComplet} ;`,
       `- Service : ${d.serviceNom || "[Service d'affectation]"} ;`,

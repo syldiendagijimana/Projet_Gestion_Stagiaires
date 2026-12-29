@@ -1,4 +1,4 @@
-// Page Mon Profil - Complet (Photo + Theme + Langue au survol/clic + Infos + Securite)
+﻿// Page Mon Profil - Complet (Photo + Theme + Langue au survol/clic + Infos + Securite)
 const PageProfil = (() => {
   let conteneurActif = null;
   let messageRetour = null;
@@ -8,7 +8,7 @@ const PageProfil = (() => {
     nom: "NDAGIJIMANA",
     email: "syldie.ndagijimana@ult.bi",
     telephone: "+257 65 35 15 23",
-    service: "Direction Générale",
+    service: "Direction de GLOBAL TECHNOLOGY",
     role: "admin",
     matricule: "SN-2026-001",
     derniereConnexion: "24/11/2026 à 14:30",

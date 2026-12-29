@@ -6,7 +6,7 @@
       inscription: 'Inscription stagiaire',
       se_connecter: 'Se connecter',
       connexion_sous_titre: 'Plateforme institutionnelle centralisée pour le traitement des demandes de stage, les affectations par service, le suivi des mouvements, les rapports d’activité, les présences et l’évaluation.',
-      titre_tableau_de_bord: "Pages d Accueil  De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.",
+      titre_tableau_de_bord: "Pages d Accueil  De Gestion Des Mouvements Des Stagiaires Au Sein De GLOBAL TECHNOLOGY.",
       rechercher: 'Rechercher...',
       notifications: 'Notifications',
       mode_sombre: 'Mode sombre',
@@ -30,7 +30,7 @@
       // Page d'accueil / Bienvenue stagiaires
       bienvenue_badge_stagiaire: 'Espace Bienvenue Stagiaires',
       bienvenue_pill: 'Bienvenue aux Stagiaires',
-      bienvenue_titre_stagiaire: "Bienvenue sur la page d'accueil De Gestion Des Mouvements Des Stagiaires Au Sein d'une Institution.",
+      bienvenue_titre_stagiaire: "Bienvenue sur la page d'accueil De Gestion Des Mouvements Des Stagiaires Au Sein De GLOBAL TECHNOLOGY.",
       bienvenue_desc_stagiaire: "Préparez votre candidature, suivez l'avancement de votre demande de stage, consultez votre affectation et vos mouvements entre services, déposez vos rapports d'activité et suivez vos présences et évaluations.",
       parcours_stagiaire_titre: 'Votre parcours de stage en 3 étapes',
       etape1_titre: 'Candidature & Dossier',
@@ -51,7 +51,7 @@
       mod4_cat: 'Suivi & Bilan',
       mod4_titre: 'Présences & Évaluations',
       mod4_desc: "Suivi de l'assiduité quotidienne et retours d'évaluation de l'encadreur.",
-      footer_bienvenue: "© 2026 — Gestion des Mouvements des Stagiaires au Sein d'une Institution.",
+      footer_bienvenue: "© 2026 — Gestion des Mouvements des Stagiaires au Sein De GLOBAL TECHNOLOGY.",
       roles_bienvenue: 'Stagiaires • Encadreurs • Responsables & Administration',
 
       // Menus complets
@@ -132,7 +132,7 @@
       menu_historique: 'Historique',
       menu_parametres: 'Paramètres',
       menu_mon_profil: 'Mon profil',
-      footer_2026_droits: '© 2026 — Gestion des Mouvements des Stagiaires au Sein d’une Institution. Tous droits réservés.',
+      footer_2026_droits: '© 2026 — Gestion des Mouvements des Stagiaires au Sein De GLOBAL TECHNOLOGY. Tous droits réservés.',
       footer_2026_mentions: 'Suivi institutionnel & conformité',
       menu_profil: 'Profil',
       tout_marquer_lu: 'Tout marquer comme lu',
@@ -210,7 +210,7 @@
       inscription: 'Intern registration',
       se_connecter: 'Sign in',
       connexion_sous_titre: 'Centralized institutional platform for internship requests, department assignments, movement tracking, activity reports, attendance, and evaluations.',
-      titre_tableau_de_bord: 'Dashboard for Managing Intern Movements Within an Institution.',
+      titre_tableau_de_bord: 'Dashboard for Managing Intern Movements Within GLOBAL TECHNOLOGY.',
       rechercher: 'Search...',
       notifications: 'Notifications',
       mode_sombre: 'Dark mode',
@@ -234,7 +234,7 @@
       // Intern welcome page
       bienvenue_badge_stagiaire: 'Intern Welcome Portal',
       bienvenue_pill: 'Welcome Interns',
-      bienvenue_titre_stagiaire: 'Welcome to the home page of Intern Movement Management Within an Institution.',
+      bienvenue_titre_stagiaire: 'Welcome to the home page of Intern Movement Management Within GLOBAL TECHNOLOGY.',
       bienvenue_desc_stagiaire: 'Prepare your application, track your internship request status, check your placement and movement across departments, submit activity reports, and monitor attendance and evaluations.',
       parcours_stagiaire_titre: 'Your internship journey in 3 steps',
       etape1_titre: 'Application & File',
@@ -255,7 +255,7 @@
       mod4_cat: 'Tracking & Review',
       mod4_titre: 'Attendance & Evaluations',
       mod4_desc: 'Daily attendance tracking and supervisor evaluation feedback.',
-      footer_bienvenue: '© 2026 — Intern Movement Management Within an Institution.',
+      footer_bienvenue: '© 2026 — Intern Movement Management Within GLOBAL TECHNOLOGY.',
       roles_bienvenue: 'Interns • Supervisors • Managers & Administration',
 
       // Complete menus
@@ -273,7 +273,7 @@
       menu_historique: 'History',
       menu_parametres: 'Settings',
       menu_mon_profil: 'My Profile',
-      footer_2026_droits: '© 2026 — Intern Movement Management Within an Institution. All rights reserved.',
+      footer_2026_droits: '© 2026 — Intern Movement Management Within GLOBAL TECHNOLOGY. All rights reserved.',
       footer_2026_mentions: 'Institutional tracking & compliance',
       menu_profil: 'Profile',
       tout_marquer_lu: 'Mark all as read',
@@ -430,7 +430,7 @@
       inscription: 'Usajili wa mwanafunzi',
       se_connecter: 'Ingia',
       connexion_sous_titre: 'Jukwaa la kitaasisi la kusimamia maombi ya mafunzo, upangaji wa idara, mienendo, ripoti za shughuli, mahudhurio na tathmini.',
-      titre_tableau_de_bord: 'Dashibodi — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi.',
+      titre_tableau_de_bord: 'Dashibodi — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika GLOBAL TECHNOLOGY.',
       rechercher: 'Tafuta...',
       notifications: 'Arifa',
       mode_sombre: 'Hali ya giza',
@@ -454,7 +454,7 @@
       // Ukurasa wa karibu wanafunzi
       bienvenue_badge_stagiaire: 'Eneo la Karibu Wanafunzi',
       bienvenue_pill: 'Karibu Wanafunzi wa Mafunzo',
-      bienvenue_titre_stagiaire: 'Karibu kwenye ukurasa wa nyumbani wa Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi.',
+      bienvenue_titre_stagiaire: 'Karibu kwenye ukurasa wa nyumbani wa Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika GLOBAL TECHNOLOGY.',
       bienvenue_desc_stagiaire: 'Andaa ombi lako, fuatilia hali ya maombi yako ya mafunzo, angalia upangaji wako na mienendo kati ya idara, wasilisha ripoti za shughuli, na fuatilia mahudhurio na tathmini.',
       parcours_stagiaire_titre: 'Hatua 3 za safari yako ya mafunzo',
       etape1_titre: 'Maombi na Hati',
@@ -475,7 +475,7 @@
       mod4_cat: 'Ufuatiliaji na Matokeo',
       mod4_titre: 'Mahudhurio na Tathmini',
       mod4_desc: 'Ufuatiliaji wa mahudhurio ya kila siku na maoni ya tathmini.',
-      footer_bienvenue: '© 2026 — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi.',
+      footer_bienvenue: '© 2026 — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika GLOBAL TECHNOLOGY.',
       roles_bienvenue: 'Wanafunzi • Wasimamizi • Wakuu na Utawala',
 
       // Menyu kamili
@@ -493,7 +493,7 @@
       menu_historique: 'Historia',
       menu_parametres: 'Mipangilio',
       menu_mon_profil: 'Wasifu Wangu',
-      footer_2026_droits: '© 2026 — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika Taasisi. Haki zote zimehifadhiwa.',
+      footer_2026_droits: '© 2026 — Usimamizi wa Mienendo ya Wanafunzi wa Mafunzo Katika GLOBAL TECHNOLOGY. Haki zote zimehifadhiwa.',
       footer_2026_mentions: 'Ufuatiliaji wa kitaasisi na uzingatiaji',
       menu_profil: 'Wasifu',
       tout_marquer_lu: 'Weka zote zimesomwa',
